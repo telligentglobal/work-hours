@@ -6,6 +6,7 @@ import com.telligent.dao.CommonRepository;
 import com.telligent.util.EntityRegistry;
 
 
+import com.telligent.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,8 +31,8 @@ public class CommonController {
     @Autowired
     private ObjectMapper objectMapper;
 
-    //@Autowired
-    //private JwtUtil jwtUtil;
+    @Autowired
+    private JwtUtil jwtUtil;
 
    // @Autowired
     //private ValidationUtil validationUtil;
@@ -47,8 +48,6 @@ public class CommonController {
         return handleSaveOrUpdate(entity, payload, false);
     }
 
-
-
     @PutMapping
     public ResponseEntity<?> updateEntity(
             @RequestParam String entity,
@@ -56,6 +55,42 @@ public class CommonController {
     ) {
         return handleSaveOrUpdate(entity, payload, true);
     }
+@PostMapping("/login")
+public ResponseEntity<?> login(@RequestBody Map<String, String> login) {
+    String username = login.get("username");
+    String rawPassword = login.get("password");
+
+    Map<String, Object> filters = new HashMap<>();
+    filters.put("username", username);
+
+    List<?> users = commonRepository.search(entityRegistry.getEntityClass("User"), filters, 0, 1);
+
+    if (users.isEmpty()) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User not found.");
+    }
+
+    Object user = users.get(0);
+    try {
+        Method getPassword = user.getClass().getMethod("getPassword");
+        String storedPassword = (String) getPassword.invoke(user);
+
+        if (!passwordEncoder.matches(rawPassword, storedPassword)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid password.");
+        }
+
+        String token = jwtUtil.generateToken(username);
+        Map<String, Object> response = new HashMap<>();
+        response.put("username", username);
+        response.put("token", token);
+
+        return ResponseEntity.ok(response);
+
+    } catch (Exception e) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("Authentication failed: " + e.getMessage());
+    }
+}
+
 
    /* private ResponseEntity<?> handleSaveOrUpdate(String entity, Map<String, Object> payload, boolean isUpdate) {
         if (!entityRegistry.isEntitySupported(entity)) {
@@ -95,6 +130,7 @@ public class CommonController {
                     .body("Invalid request payload: " + e.getMessage());
         }
     }
+
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> login) {
         String username = login.get("username");
