@@ -1,4 +1,4 @@
-package com.telligent.dao;
+package com.telligent.repository;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
