@@ -1,4 +1,7 @@
 databaseChangeLog:
   - include:
-      file: db.changelog-1.0.yaml
+      file: db_emp.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: db_dept.yaml
       relativeToChangelogFile: true
