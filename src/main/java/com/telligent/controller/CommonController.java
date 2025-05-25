@@ -4,6 +4,7 @@ package com.telligent.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.telligent.config.EntityRegistry;
 import com.telligent.model.Person;
+import com.telligent.model.Personal;
 import com.telligent.repository.CommonRepository;
 import com.telligent.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -91,7 +92,13 @@ public class CommonController {
         Class<?> entityClass = entityRegistry.getEntityClass(entity);
         try {
             Object obj = objectMapper.convertValue(payload, entityClass);
-            if (entity.equalsIgnoreCase("personal") && file != null){
+            if (entity.equalsIgnoreCase("personal")){
+                Personal personal = (Personal)obj;
+                personal.setPicture(file.getBytes());
+                obj = personal;
+            }
+
+            if (entity.equalsIgnoreCase("person")){
                 Person personal = (Person)obj;
                 personal.setPicture(file.getBytes());
                 obj = personal;

@@ -19,6 +19,8 @@ public class EntityRegistry {
         entityMap.put("User", User.class);
         entityMap.put("EmpOrganization", EmpOrganization.class);
         entityMap.put("person", Person.class);
+        entityMap.put("Personal", com.telligent.model.Personal.class);
+
         //entityMap.put("PersonalDetail", com.telligent.model.PersonalDetail.class);
 
         // Add more entities here as needed

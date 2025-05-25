@@ -19,7 +19,7 @@ public class User {
     private String username;
 
 
-@Setter
+
     private String password;
 
 
