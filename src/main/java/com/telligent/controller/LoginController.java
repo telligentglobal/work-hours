@@ -75,6 +75,17 @@ public class LoginController {
 
     @PostMapping("/validateToken")
     public ResponseEntity<?> validateToken(@RequestBody Map<String, String> user){
+        String token = user.get("token");
+        String username = user.get("username");
+
+        if (token == null || token.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body("Token cannot be null or empty.");
+        }
+
+        if (username == null || username.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body("Username cannot be null or empty.");
+        }
+
         if(jwtUtil.validateToken(user.get("token"),user.get("username"))){
             return new ResponseEntity<>(HttpStatus.OK);
         }

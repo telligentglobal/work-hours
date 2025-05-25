@@ -25,6 +25,9 @@ public class JwtUtil {
     }
 
     public boolean validateToken(String token, String username) {
+        if (token == null || token.trim().isEmpty()) {
+            return false; // Add null and empty check for token
+        }
         String tokenUsername = extractUsername(token);
         return username.equals(tokenUsername) && !isTokenExpired(token);
     }
@@ -38,6 +41,10 @@ public class JwtUtil {
     }
 
     private Claims extractClaims(String token) {
+        if (token == null || token.trim().isEmpty()) {
+            throw new IllegalArgumentException("JWT String argument cannot be null or empty."); // Explicit error handling
+        }
+
         return Jwts.parserBuilder()
                 .setSigningKey(key)
                 .build()

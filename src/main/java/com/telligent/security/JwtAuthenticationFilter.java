@@ -28,6 +28,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
             String token = authorizationHeader.substring(7);
+
+            if (token == null || token.trim().isEmpty()) {
+                response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                response.getWriter().write("Invalid authorization token.");
+                return;
+            }
             String username = jwtUtil.extractUsername(token);
 
             if (username != null && jwtUtil.validateToken(token, username)) {
