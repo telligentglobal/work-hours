@@ -7,12 +7,12 @@ import lombok.NoArgsConstructor;
 
 import java.sql.Date;
 
-@Entity
+@Entity(name = "person")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Personal extends CommonModel{
+public class Person extends CommonModel{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,5 +35,10 @@ public class Personal extends CommonModel{
     @Lob
     @Column(name = "picture", columnDefinition="MEDIUMBLOB")
     @Basic(fetch = FetchType.LAZY)
+
     private byte[] picture;
+
+    public void setPicture(byte[] picture) {
+        this.picture = picture;
+    }
 }

@@ -1,6 +1,7 @@
 package com.telligent.config;
 
 import com.telligent.model.EmpOrganization;
+import com.telligent.model.Person;
 import com.telligent.model.User;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Component;
@@ -17,7 +18,7 @@ public class EntityRegistry {
     public void init() {
         entityMap.put("User", User.class);
         entityMap.put("EmpOrganization", EmpOrganization.class);
-        entityMap.put("Personal", com.telligent.model.Personal.class);
+        entityMap.put("person", Person.class);
         //entityMap.put("PersonalDetail", com.telligent.model.PersonalDetail.class);
 
         // Add more entities here as needed

@@ -3,7 +3,7 @@ package com.telligent.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.telligent.config.EntityRegistry;
-import com.telligent.model.Personal;
+import com.telligent.model.Person;
 import com.telligent.repository.CommonRepository;
 import com.telligent.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,8 +43,7 @@ public class CommonController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @PostMapping
-    public ResponseEntity<?> saveOrUpdateEntity(
+    @PostMapping(consumes = {"multipart/form-data", "application/json", "application/octet-stream"})    public ResponseEntity<?> saveOrUpdateEntity(
             @RequestParam String entity,
             @RequestPart("payload") Map<String, Object> payload,
             @RequestPart(value = "file", required = false) MultipartFile file
@@ -92,8 +91,8 @@ public class CommonController {
         Class<?> entityClass = entityRegistry.getEntityClass(entity);
         try {
             Object obj = objectMapper.convertValue(payload, entityClass);
-            if (entity.equalsIgnoreCase("personal")){
-                Personal personal = (Personal)obj;
+            if (entity.equalsIgnoreCase("personal") && file != null){
+                Person personal = (Person)obj;
                 personal.setPicture(file.getBytes());
                 obj = personal;
             }
