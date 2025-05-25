@@ -28,6 +28,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        System.out.println("**** securityFilterChain *****");
         return http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/login").permitAll()

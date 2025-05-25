@@ -56,6 +56,7 @@ public class LoginController {
             }
 
             String token = jwtUtil.generateToken(username);
+            System.out.println("Generated token in login : " + token);
             Map<String, Object> response = new HashMap<>();
             response.put("username", username);
             response.put("token", token);
@@ -77,7 +78,7 @@ public class LoginController {
     public ResponseEntity<?> validateToken(@RequestBody Map<String, String> user){
         String token = user.get("token");
         String username = user.get("username");
-
+        System.out.println("token  in validateToken : " + token);
         if (token == null || token.trim().isEmpty()) {
             return ResponseEntity.badRequest().body("Token cannot be null or empty.");
         }

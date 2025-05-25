@@ -19,8 +19,13 @@ public class User {
     private String username;
 
 
-@Getter
+    public String getPassword() {
+        return password;
+    }
+
     private String password;
+
+
 
 
 }

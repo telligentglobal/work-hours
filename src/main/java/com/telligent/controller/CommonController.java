@@ -136,6 +136,7 @@ public class CommonController {
             }
 
             String token = jwtUtil.generateToken(username);
+            System.out.println("Generated token in login Common controller: " + token);
             Map<String, Object> response = new HashMap<>();
             response.put("username", username);
             response.put("token", token);
