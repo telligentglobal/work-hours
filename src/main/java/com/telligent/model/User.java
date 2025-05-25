@@ -21,7 +21,7 @@ public class User {
 
     private String username;
 
-    @Getter
+
     private String password;
 
 
