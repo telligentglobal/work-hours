@@ -3,6 +3,7 @@ package com.telligent.controller;
 import com.telligent.repository.CommonRepository;
 import com.telligent.config.EntityRegistry;
 import com.telligent.util.JwtUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Slf4j
 @RestController
 @RequestMapping("/api")
 public class LoginController {
@@ -71,5 +73,19 @@ public class LoginController {
         return new ResponseEntity<>("Test Controller New!", HttpStatus.OK);
     }
 
+    @PostMapping("/validateToken")
+    public ResponseEntity<?> validateToken(@RequestBody Map<String, String> user){
+        if(jwtUtil.validateToken(user.get("token"),user.get("username"))){
+            return new ResponseEntity<>(HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+    }
 
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(@RequestBody Map<String, String> user){
+        if(jwtUtil.validateToken(user.get("token"),user.get("username"))){
+            return new ResponseEntity<>(HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+    }
 }
