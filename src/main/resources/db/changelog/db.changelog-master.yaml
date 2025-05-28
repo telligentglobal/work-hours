@@ -1,7 +1,8 @@
 databaseChangeLog:
   - include:
-      file: db.emp_compensation.yaml
-      relativeToChangelogFile: true
+       file: db.emp_person.yaml
+       relativeToChangelogFile: true
+
   - include:
-      file: db.emp_organization.yaml
+      file: db.emp_contact.yaml
       relativeToChangelogFile: true

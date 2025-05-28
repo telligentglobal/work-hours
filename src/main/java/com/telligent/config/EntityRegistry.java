@@ -20,6 +20,7 @@ public class EntityRegistry {
         entityMap.put("EmpOrganization", EmpOrganization.class);
         entityMap.put("person", Person.class);
         entityMap.put("Personal", com.telligent.model.Personal.class);
+        entityMap.put("contact", com.telligent.model.Contact.class);
 
         //entityMap.put("PersonalDetail", com.telligent.model.PersonalDetail.class);
 

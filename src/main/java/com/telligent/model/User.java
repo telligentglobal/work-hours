@@ -18,11 +18,6 @@ public class User {
 
     private String username;
 
-
-    public String getPassword() {
-        return password;
-    }
-
     private String password;
 
 
