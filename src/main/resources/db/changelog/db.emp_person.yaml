@@ -2,6 +2,12 @@ databaseChangeLog:
   - changeSet:
       id: person-1
       author: telligentadmin
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: person
+            schemaName: telligent_service
       changes:
         - createTable:
             tableName: person

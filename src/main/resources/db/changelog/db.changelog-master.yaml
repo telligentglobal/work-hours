@@ -6,3 +6,13 @@ databaseChangeLog:
   - include:
       file: db.emp_contact.yaml
       relativeToChangelogFile: true
+  - include:
+        file: db.emp_organization.yaml
+        relativeToChangelogFile: true
+  - include:
+        file: db.emp_organization_history.yaml
+        relativeToChangelogFile: true
+  - include:
+        file: db.emp_contact_history.yaml
+        relativeToChangelogFile: true
+

@@ -12,7 +12,8 @@ import java.util.Date;
 @AllArgsConstructor
 @Builder
 @Table(name = "contact")
-public class Contact {
+@Inheritance(strategy = InheritanceType.JOINED)
+public class Contact extends CommonModel{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,9 +23,7 @@ public class Contact {
     @Column(name = "emp_id", length = 255)
     private String empId;
 
-    @Column(name = "effective_date")
-    @Temporal(TemporalType.DATE)
-    private Date effectiveDate;
+
 
     @Column(name = "address_line1", length = 65)
     private String addressLine1;

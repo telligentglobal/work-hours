@@ -1,0 +1,59 @@
+databaseChangeLog:
+  - changeSet:
+      id: organization-1
+      author: telligentadmin
+      changes:
+        - createTable:
+            tableName: organization
+            columns:
+              - column:
+                  name: seq_no
+                  type: INT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: emp_id
+                  type: VARCHAR(45)
+              - column:
+                  name: effective_date
+                  type: DATETIME
+              - column:
+                  name: org_level_1
+                  type: INT
+              - column:
+                  name: org_level_2
+                  type: INT
+              - column:
+                  name: org_level_3
+                  type: INT
+              - column:
+                  name: org_level_4
+                  type: INT
+              - column:
+                  name: supervisor
+                  type: VARCHAR(45)
+              - column:
+                  name: team
+                  type: INT
+              - column:
+                  name: sub_team
+                  type: INT
+              - column:
+                  name: comments
+                  type: VARCHAR(150)
+              - column:
+                  name: created_date
+                  type: DATETIME
+              - column:
+                  name: updated_date
+                  type: VARCHAR(45)
+              - column:
+                  name: updated_by
+                  type: DATETIME
+              - column:
+                  name: created_by
+                  type: VARCHAR(45)
+
+
+
