@@ -11,6 +11,6 @@ import java.util.Map;
 @Repository
 public interface EmployeeRepository extends JpaRepository<Person, Long> {
 
-    @Query(value = "select empId,concat(empId, ' - ', first_name,' ', middle_name, ' ' ,last_name) as fullNameWithEmpId from personal;", nativeQuery = true)
+    @Query(value = "select emp_id as empId,concat(emp_id, ' - ', first_name,' ', middle_name, ' ' ,last_name) as fullNameWithEmpId from person;", nativeQuery = true)
     List<Map<String,String>> getEmployees();
 }

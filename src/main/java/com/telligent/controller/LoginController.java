@@ -1,5 +1,6 @@
 package com.telligent.controller;
 
+import com.telligent.model.User;
 import com.telligent.repository.CommonRepository;
 import com.telligent.config.EntityRegistry;
 import com.telligent.util.JwtUtil;
@@ -46,7 +47,7 @@ public class LoginController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User not found.");
         }
 
-        Object user = users.get(0);
+        User user = (User)users.get(0);
         try {
             Method getPassword = user.getClass().getMethod("getPassword");
             String storedPassword = (String) getPassword.invoke(user);
@@ -60,6 +61,7 @@ public class LoginController {
             Map<String, Object> response = new HashMap<>();
             response.put("username", username);
             response.put("token", token);
+            response.put("userId", user.getUser_id());
 
             return ResponseEntity.ok(response);
 

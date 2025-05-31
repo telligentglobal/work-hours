@@ -9,6 +9,7 @@ import com.telligent.model.Personal;
 import com.telligent.repository.CommonRepository;
 import com.telligent.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -43,15 +44,15 @@ public class CommonController {
 
     @PostMapping(value="save", consumes = {"multipart/form-data", "application/json", "application/octet-stream"})
     public ResponseEntity<?> saveOrUpdateEntity(
-            @RequestParam String entity,
+            @RequestPart String entity,
             @RequestPart("payload") Map<String, Object> payload,
             @RequestPart(value = "file", required = false) MultipartFile file
     ) throws  IOException {
         return handleSaveOrUpdate(entity, payload, file, false);
     }
 
-    @PostMapping(value = "getData")
-    public ResponseEntity<?> getData(@RequestBody DataRequest request) {
+    @PostMapping(value = "fetch")
+    public ResponseEntity<?> fetch(@RequestBody DataRequest request) {
         String entity = request.getEntity();
         Map<String, String> selectParams = request.getSelectParams();
         Map<String, String> filterParams = request.getFilterParams();
@@ -105,9 +106,12 @@ public class CommonController {
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Invalid request payload: " + e.getMessage());
+        }catch (DataIntegrityViolationException e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(e.getCause().getCause().getMessage());
         }catch (Exception e){
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error processing request: " + e.getMessage());
+                    .body(e.getMessage());
         }
     }
 }

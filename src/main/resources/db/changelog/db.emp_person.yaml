@@ -14,9 +14,12 @@ databaseChangeLog:
                     primaryKey: true
                     nullable: false
               - column:
-                  name: empid
+                  name: emp_id
                   type: VARCHAR(255)
                   defaultValue: null
+                  constraints:
+                    unique: true
+                    nullable: false
               - column:
                   name: first_name
                   type: VARCHAR(255)
@@ -33,10 +36,16 @@ databaseChangeLog:
                   name: serial_no
                   type: VARCHAR(255)
                   defaultValue: null
+                  constraints:
+                    unique: true
+                    nullable: false
               - column:
                   name: ssn
                   type: VARCHAR(255)
                   defaultValue: null
+                  constraints:
+                    unique: true
+                    nullable: false
               - column:
                   name: birth_date
                   type: DATE

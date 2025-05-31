@@ -12,7 +12,7 @@ import java.sql.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Personal extends CommonModel{
+public class Personal extends BaseAuditDTO{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

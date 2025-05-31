@@ -12,13 +12,13 @@ import java.sql.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Person extends CommonModel{
+public class Person extends BaseAuditDTO{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "seq_no", updatable = false)
     private Integer seqNo;
-    @Column(name = "empid", unique = true)
+    @Column(name = "emp_id", unique = true)
     private String empId;
     @Column(name = "last_name")
     private String lastName;
