@@ -17,8 +17,7 @@ public class EntityRegistry {
         entityMap.put("user", User.class);
 
         entityMap.put("person", Person.class);
-        entityMap.put("personal", Personal.class);
-        entityMap.put("personal_his",PersonalHistory.class);
+        entityMap.put("person_history", PersonHistory.class);
 
         entityMap.put("contact", Contact.class);
         entityMap.put("contact_history", ContactHistory.class);
