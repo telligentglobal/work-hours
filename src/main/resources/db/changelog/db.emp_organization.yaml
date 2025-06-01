@@ -1,10 +1,10 @@
 databaseChangeLog:
   - changeSet:
-      id: 22
-      author: iwa
+      id: organization-1
+      author: telligentadmin
       changes:
         - createTable:
-            tableName: emp_organization
+            tableName: organization
             columns:
               - column:
                   name: seq_no
@@ -12,52 +12,48 @@ databaseChangeLog:
                   autoIncrement: true
                   constraints:
                     primaryKey: true
-                    nullable: false
               - column:
                   name: emp_id
                   type: VARCHAR(45)
-                  defaultValue: null
               - column:
                   name: effective_date
                   type: DATETIME
-                  defaultValue: null
               - column:
                   name: org_level_1
                   type: INT
-                  defaultValue: null
               - column:
                   name: org_level_2
                   type: INT
-                  defaultValue: null
               - column:
                   name: org_level_3
                   type: INT
-                  defaultValue: null
               - column:
                   name: org_level_4
                   type: INT
-                  defaultValue: null
               - column:
                   name: supervisor
                   type: VARCHAR(45)
-                  defaultValue: null
               - column:
                   name: team
                   type: INT
-                  defaultValue: null
               - column:
                   name: sub_team
                   type: INT
-                  defaultValue: null
               - column:
                   name: comments
                   type: VARCHAR(150)
-                  defaultValue: null
               - column:
-                  name: updated_data
+                  name: created_date
                   type: DATETIME
-                  defaultValue: null
+              - column:
+                  name: updated_date
+                  type: VARCHAR(45)
               - column:
                   name: updated_by
+                  type: DATETIME
+              - column:
+                  name: created_by
                   type: VARCHAR(45)
-                  defaultValue: null
+
+
+

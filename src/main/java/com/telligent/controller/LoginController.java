@@ -5,6 +5,8 @@ import com.telligent.repository.CommonRepository;
 import com.telligent.config.EntityRegistry;
 import com.telligent.util.JwtUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,8 +35,12 @@ public class LoginController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    private static final Logger logger = LoggerFactory.getLogger(LoginController.class);
+
+
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> login) {
+        logger.info("Login request received: ");
         String username = login.get("username");
         String rawPassword = login.get("password");
 
@@ -52,9 +58,9 @@ public class LoginController {
             Method getPassword = user.getClass().getMethod("getPassword");
             String storedPassword = (String) getPassword.invoke(user);
 
-//            if (!passwordEncoder.matches(rawPassword, storedPassword)) {
-//                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid password.");
-//            }
+            if (!passwordEncoder.matches(rawPassword, storedPassword)) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid password.");
+            }
 
             String token = jwtUtil.generateToken(username);
             System.out.println("Generated token in login : " + token);

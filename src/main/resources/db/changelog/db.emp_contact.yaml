@@ -1,0 +1,83 @@
+databaseChangeLog:
+  - changeSet:
+      id: contact-1
+      author: telligentadmin
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: contact
+            schemaName: telligent_service
+
+
+      changes:
+        - createTable:
+            tableName: contact
+            columns:
+              - column:
+                    name: seq_no
+                    type: INT
+                    autoIncrement: true
+                    constraints:
+                      primaryKey: true
+                      nullable: false
+              - column:
+                  name: emp_id
+                  type: VARCHAR(255)
+                  defaultValue: null
+              - column:
+                  name: effective_date
+                  type: DATE
+                  defaultValue: null
+              - column:
+                  name: address_line1
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: address_line2
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: city
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: state
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: zip
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: work_phone
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: work_mobile_phone
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: email
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: comments
+                  type: VARCHAR(150)
+                  defaultValue: null
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+                  defaultValue: null
+              - column:
+                  name: created_date
+                  type: DATETIME(6)
+                  defaultValue: null
+              - column:
+                  name: updated_by
+                  type: VARCHAR(255)
+                  defaultValue: null
+              - column:
+                  name: updated_date
+                  type: DATETIME(6)
+                  defaultValue: null

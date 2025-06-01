@@ -38,7 +38,5 @@ public class Personal extends BaseAuditDTO{
 
     private byte[] picture;
 
-    public void setPicture(byte[] picture) {
-        this.picture = picture;
-    }
+
 }
