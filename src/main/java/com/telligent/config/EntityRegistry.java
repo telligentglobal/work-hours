@@ -14,11 +14,10 @@ public class EntityRegistry {
 
     @PostConstruct
     public void init() {
-        entityMap.put("User", User.class);
+        entityMap.put("user", User.class);
 
         entityMap.put("person", Person.class);
-        entityMap.put("Personal", Personal.class);
-        entityMap.put("personal_his",PersonalHistory.class);
+        entityMap.put("person_history", PersonHistory.class);
 
         entityMap.put("contact", Contact.class);
         entityMap.put("contact_history", ContactHistory.class);

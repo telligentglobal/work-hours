@@ -3,11 +3,12 @@ package com.telligent.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.telligent.config.EntityRegistry;
+import com.telligent.dto.DataRequest;
 import com.telligent.model.Person;
-import com.telligent.model.Personal;
 import com.telligent.repository.CommonRepository;
 import com.telligent.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -15,12 +16,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.lang.reflect.Method;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/data")
@@ -44,21 +41,22 @@ public class CommonController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @PostMapping(consumes = {"multipart/form-data", "application/json", "application/octet-stream"})    public ResponseEntity<?> saveOrUpdateEntity(
-            @RequestParam String entity,
+    @PostMapping(value="save", consumes = {"multipart/form-data", "application/json", "application/octet-stream"})
+    public ResponseEntity<?> saveOrUpdateEntity(
+            @RequestPart String entity,
             @RequestPart("payload") Map<String, Object> payload,
             @RequestPart(value = "file", required = false) MultipartFile file
     ) throws  IOException {
         return handleSaveOrUpdate(entity, payload, file, false);
     }
 
-    @GetMapping
-    public ResponseEntity<?> getData(
-            @RequestParam String entity,
-            @RequestParam Map<String, String> allParams,
-            @RequestParam(required = false, defaultValue = "updatedDate") String sortField,
-            @RequestParam(required = false, defaultValue = "desc") String sortDir
-    ) {
+    @PostMapping(value = "fetch")
+    public ResponseEntity<?> fetch(@RequestBody DataRequest request) {
+        String entity = request.getEntity();
+        Map<String, String> selectParams = request.getSelectParams();
+        Map<String, String> filterParams = request.getFilterParams();
+        String sortField = request.getSortField() != null && !request.getSortField().equalsIgnoreCase("") ? request.getSortField() : "updatedDate";
+        String sortDir = request.getSortDir() != null && !request.getSortDir().equalsIgnoreCase("")  ? request.getSortDir() : "desc";
         if (!entityRegistry.isEntitySupported(entity)) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Entity '" + entity + "' is not supported.");
@@ -66,17 +64,17 @@ public class CommonController {
 
         Class<?> entityClass = entityRegistry.getEntityClass(entity);
 
-        Set<String> reserved = Set.of("entity", "page", "sizę", "sortField", "sortDir");
-
-        Map<String, Object> filters = allParams.entrySet().stream()
-                .filter(e -> !reserved.contains(e.getKey()))
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+//        Set<String> reserved = Set.of("entity", "page", "sizę", "sortField", "sortDir");
+//        Map<String, Object> filters = filterParams.entrySet().stream()
+//                .filter(e -> !reserved.contains(e.getKey()))
+//                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 
         List<?> result = commonRepository.searchWithFilters(
                 entityClass,
-                filters,
+                selectParams,
+                filterParams,
                 sortField,
-                sortDir.equalsIgnoreCase("desc")
+                sortDir.equalsIgnoreCase("asc")
         );
 
         return ResponseEntity.ok(result);
@@ -92,10 +90,10 @@ public class CommonController {
         Class<?> entityClass = entityRegistry.getEntityClass(entity);
         try {
             Object obj = objectMapper.convertValue(payload, entityClass);
-            if (entity.equalsIgnoreCase("personal")){
-                Personal personal = (Personal)obj;
-                personal.setPicture(file.getBytes());
-                obj = personal;
+            if (entity.equalsIgnoreCase("person")){
+                Person person = (Person)obj;
+                person.setPicture(file.getBytes());
+                obj = person;
             }
 
             if (entity.equalsIgnoreCase("person")){
@@ -107,45 +105,12 @@ public class CommonController {
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Invalid request payload: " + e.getMessage());
+        }catch (DataIntegrityViolationException e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(e.getCause().getCause().getMessage());
         }catch (Exception e){
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error processing request: " + e.getMessage());
-        }
-    }
-    @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Map<String, String> login) {
-        String username = login.get("username");
-        String rawPassword = login.get("password");
-
-        Map<String, Object> filters = new HashMap<>();
-        filters.put("username", username);
-
-        List<?> users = commonRepository.searchWithFilters(entityRegistry.getEntityClass("User"), filters, null, false);
-
-        if (users.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User not found.");
-        }
-
-        Object user = users.get(0);
-        try {
-            Method getPassword = user.getClass().getMethod("getPassword");
-            String storedPassword = (String) getPassword.invoke(user);
-
-            if (!passwordEncoder.matches(rawPassword, storedPassword)) {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid password.");
-            }
-
-            String token = jwtUtil.generateToken(username);
-            System.out.println("Generated token in login Common controller: " + token);
-            Map<String, Object> response = new HashMap<>();
-            response.put("username", username);
-            response.put("token", token);
-
-            return ResponseEntity.ok(response);
-
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Authentication failed: " + e.getMessage());
+                    .body(e.getMessage());
         }
     }
 }

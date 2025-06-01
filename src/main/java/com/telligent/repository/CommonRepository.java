@@ -2,13 +2,14 @@ package com.telligent.repository;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Tuple;
+import jakarta.persistence.TupleElement;
 import jakarta.persistence.criteria.*;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Repository
 @Transactional
@@ -27,59 +28,80 @@ public class CommonRepository {
 
     public <T> List<T> searchWithFilters(
             Class<T> clazz,
-            Map<String, Object> filters,
+            Map<String,String> selectParams,
+            Map<String, String> filters,
             String sortField,
             boolean sortAsc) {
-
+        boolean isSelect = selectParams!=null && !selectParams.isEmpty();;
         CriteriaBuilder cb = entityManager.getCriteriaBuilder();
-        CriteriaQuery<T> cq = cb.createQuery(clazz);
-        Root<T> root = cq.from(clazz);
+        if(isSelect){
+            CriteriaQuery<Tuple> cq = cb.createTupleQuery();
+            Root<T> root = cq.from(clazz);
+            List<Selection<?>> selectFields = selectParams.entrySet().stream()
+                    .map(entry -> root.get(entry.getKey()).alias(entry.getValue()))
+                    .collect(Collectors.toList());
+            List<Predicate> predicates = getPredicates(filters, cb,root);
+            cq.multiselect(selectFields).where(predicates.toArray(new Predicate[0]));
+            if (sortField != null && !sortField.isEmpty()) {
+                if (sortAsc) {
+                    cq.orderBy(cb.asc(root.get(sortField)));
+                } else {
+                    cq.orderBy(cb.desc(root.get(sortField)));
+                }
+            }
+            List<Tuple> tupleResult = entityManager.createQuery(cq)
+                    .getResultList();
+            List<T> resultList = new ArrayList<>();
 
+            for (Tuple tuple : tupleResult) {
+                Map<String, Object> rowMap = new LinkedHashMap<>();
+                for (String alias : selectParams.values()) {
+                    rowMap.put(alias, tuple.get(alias));
+                }
+                resultList.add((T) rowMap);
+            }
+            return resultList;
+        }else{
+            CriteriaQuery<T> cq = cb.createQuery(clazz);
+            Root<T> root = cq.from(clazz);
+            List<Predicate> predicates = getPredicates(filters, cb,root);
+            cq.select(root).where(predicates.toArray(new Predicate[0]));
+            if (sortField != null && !sortField.isEmpty()) {
+                if (sortAsc) {
+                    cq.orderBy(cb.asc(root.get(sortField)));
+                } else {
+                    cq.orderBy(cb.desc(root.get(sortField)));
+                }
+            }
+            return entityManager.createQuery(cq)
+                    .getResultList();
+        }
+    }
+
+    private static List<Predicate> getPredicates(Map<String, String> filters, CriteriaBuilder cb,Root root) {
         List<Predicate> predicates = new ArrayList<>();
-        for (Map.Entry<String, Object> entry : filters.entrySet()) {
-            Path<Object> path = root.get(entry.getKey());
-            Object value = entry.getValue();
+        if(filters !=null && !filters.isEmpty()){
+            for (Map.Entry<String, String> entry : filters.entrySet()) {
+                Path<Object> path = root.get(entry.getKey());
+                Object value = entry.getValue();
 
-            if (value instanceof String strVal && strVal.contains("%")) {
-                predicates.add(cb.like(cb.lower(path.as(String.class)), strVal.toLowerCase()));
-            } else {
-                predicates.add(cb.equal(path, value));
+                if (value instanceof String strVal && strVal.contains("%")) {
+                    predicates.add(cb.like(cb.lower(path.as(String.class)), strVal.toLowerCase()));
+                } else {
+                    predicates.add(cb.equal(path, value));
+                }
             }
         }
-
-        cq.select(root).where(predicates.toArray(new Predicate[0]));
-
-        // Apply sorting
-        if (sortField != null && !sortField.isEmpty()) {
-            if (sortAsc) {
-                cq.orderBy(cb.asc(root.get(sortField)));
-            } else {
-                cq.orderBy(cb.desc(root.get(sortField)));
-            }
-        }
-
-        return entityManager.createQuery(cq)
-                .getResultList();
+        return predicates;
     }
 
 
-    public <T> List<T> search(Class<T> clazz, Map<String, Object> filters, int page, int size) {
+    public <T> List<T> search(Class<T> clazz) {
         CriteriaBuilder cb = entityManager.getCriteriaBuilder();
         CriteriaQuery<T> cq = cb.createQuery(clazz);
         Root<T> root = cq.from(clazz);
-
-        List<Predicate> predicates = new ArrayList<>();
-        filters.forEach((field, value) -> {
-            if (value != null) {
-                predicates.add(cb.equal(root.get(field), value));
-            }
-        });
-
-        cq.select(root).where(predicates.toArray(new Predicate[0]));
-
+        cq.select(root);
         return entityManager.createQuery(cq)
-                .setFirstResult(page * size)
-                .setMaxResults(size)
                 .getResultList();
     }
 

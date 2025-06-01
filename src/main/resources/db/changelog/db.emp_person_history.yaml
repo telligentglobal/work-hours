@@ -4,7 +4,7 @@ databaseChangeLog:
       author: telligentadmin
       changes:
         - createTable:
-            tableName: person_his
+            tableName: person_history
             columns:
               - column:
                   name: seq_no
@@ -13,7 +13,7 @@ databaseChangeLog:
                   constraints:
                     primaryKey: true
               - column:
-                  name: empID
+                  name: emp_id
                   type: VARCHAR(50)
               - column:
                   name: first_name
@@ -41,13 +41,13 @@ databaseChangeLog:
                   type: VARCHAR(50)
               - column:
                   name: created_date
-                  type: DATE
+                  type: DATETIME(6)
               - column:
                   name: updated_by
                   type: VARCHAR(50)
               - column:
                   name: updated_date
-                  type: DATE
+                  type: DATETIME(6)
               - column:
                   name: picture
                   type: LONGBLOB

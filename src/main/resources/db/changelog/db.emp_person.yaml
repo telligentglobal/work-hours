@@ -1,13 +1,7 @@
 databaseChangeLog:
   - changeSet:
-      id: person-1
-      author: telligentadmin
-      preConditions:
-        onFail: MARK_RAN
-        not:
-          tableExists:
-            tableName: person
-            schemaName: telligent_service
+      id: 23
+      author: iwa
       changes:
         - createTable:
             tableName: person
@@ -18,45 +12,64 @@ databaseChangeLog:
                   autoIncrement: true
                   constraints:
                     primaryKey: true
+                    nullable: false
               - column:
                   name: emp_id
                   type: VARCHAR(255)
+                  defaultValue: null
+                  constraints:
+                    unique: true
+                    nullable: false
               - column:
                   name: first_name
                   type: VARCHAR(255)
+                  defaultValue: null
               - column:
                   name: last_name
                   type: VARCHAR(255)
+                  defaultValue: null
               - column:
                   name: middle_name
                   type: VARCHAR(255)
+                  defaultValue: null
               - column:
                   name: serial_no
                   type: VARCHAR(255)
+                  defaultValue: null
+                  constraints:
+                    unique: true
+                    nullable: false
               - column:
                   name: ssn
                   type: VARCHAR(255)
+                  defaultValue: null
+                  constraints:
+                    unique: true
+                    nullable: false
               - column:
                   name: birth_date
                   type: DATE
+                  defaultValue: null
               - column:
                   name: effective_date
                   type: DATE
+                  defaultValue: null
               - column:
                   name: created_by
                   type: VARCHAR(255)
+                  defaultValue: null
               - column:
                   name: created_date
                   type: DATETIME(6)
+                  defaultValue: null
               - column:
                   name: updated_by
                   type: VARCHAR(255)
+                  defaultValue: null
               - column:
                   name: updated_date
                   type: DATETIME(6)
+                  defaultValue: null
               - column:
                   name: picture
                   type: MEDIUMBLOB
-
-
-

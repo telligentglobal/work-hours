@@ -7,18 +7,13 @@ import lombok.NoArgsConstructor;
 
 import java.sql.Date;
 
-@Entity
+@MappedSuperclass
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Inheritance(strategy = InheritanceType.JOINED)
-public class Personal extends CommonModel{
+public class PersonBase extends BaseAuditDTO{
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "seq_no", updatable = false)
-    private Integer seqNo;
-    @Column(name = "empid", unique = true)
+    @Column(name = "emp_id", unique = true)
     private String empId;
     @Column(name = "last_name")
     private String lastName;
@@ -38,5 +33,8 @@ public class Personal extends CommonModel{
 
     private byte[] picture;
 
+    public void setPicture(byte[] picture) {
+        this.picture = picture;
+    }
 
 }
