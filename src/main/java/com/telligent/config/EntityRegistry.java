@@ -25,9 +25,12 @@ public class EntityRegistry {
         entityMap.put("organization", Organization.class);
         entityMap.put("organization_history", OrganizationHistory.class);
 
+        entityMap.put("compensation", Compensation.class);
+        entityMap.put("compensation_history", CompensationHistory.class);
 
 
-        // Add more entities here as needed
+
+
     }
 
     public Class<?> getEntityClass(String name) {

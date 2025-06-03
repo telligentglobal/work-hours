@@ -1,0 +1,107 @@
+databaseChangeLog:
+  - changeSet:
+      id: compensation-1
+      author: telligentadmin
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: compensation
+            schemaName: telligent_service
+
+
+      changes:
+        - createTable:
+            tableName: compensation
+            columns:
+              - column:
+                    name: seq_no
+                    type: INT
+                    autoIncrement: true
+                    constraints:
+                      primaryKey: true
+                      nullable: false
+              - column:
+                  name: emp_id
+                  type: VARCHAR(255)
+                  defaultValue: null
+                  constraints:
+                    unique: true
+                    nullable: false
+              - column:
+                  name: effective_date
+                  type: DATE
+                  defaultValue: null
+              - column:
+                  name: pay_entity
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: pay_group
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: pay_structure
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: job
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: grade
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: step
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: pay_type
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: full_time_equivalent
+                  type: VARCHAR(65)
+                  defaultValue: null
+              - column:
+                  name: basic_pay
+                  type: DECIMAL(19,4)
+                  defaultValue: null
+              - column:
+                  name: allowances
+                  type:  DECIMAL(19,4)
+                  defaultValue: null
+              - column:
+                  name: gross_pay
+                  type: DECIMAL(19,4)
+                  defaultValue: null
+              - column:
+                  name: comments
+                  type: VARCHAR(150)
+                  defaultValue: null
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+                  defaultValue: null
+              - column:
+                  name: created_date
+                  type: DATETIME(6)
+                  defaultValue: null
+              - column:
+                  name: updated_by
+                  type: VARCHAR(255)
+                  defaultValue: null
+              - column:
+                  name: updated_date
+                  type: DATETIME(6)
+                  defaultValue: null
+
+  #- changeSet:
+         #   id: add-compensation-triggers
+          #  author: telligentadmin
+          #  changes:
+            #  - sqlFile:
+            #      path: sql/db.emp_compensation_trigger.sql
+           #       splitStatements: false
+            #      endDelimiter: ;;

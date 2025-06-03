@@ -1,0 +1,43 @@
+databaseChangeLog:
+  - changeSet:
+      id: merit_admin_data_entry-1
+      author: telligentadmin
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: merit
+            schemaName: telligent_service
+
+
+      changes:
+        - createTable:
+            tableName: merit
+            columns:
+              - column:
+                    name: seq_no
+                    type: INT
+                    autoIncrement: true
+                    constraints:
+                      primaryKey: true
+                      nullable: false
+              - column:
+                  name: merit_id
+                  type: VARCHAR(255)
+                  defaultValue: null
+
+  - changeSet:
+      id: merit_admin_trigger-1
+      author: telligentadmin
+      changes:
+        - sql:
+            splitStatements: false
+            stripComments: true
+            sql: |
+              CREATE TRIGGER merit_admin_trigger
+              AFTER INSERT ON merit
+              FOR EACH ROW
+              BEGIN
+                INSERT INTO merit_log (seq_no, merit_id, action, action_date)
+                VALUES (NEW.seq_no, NEW.merit_id, 'INSERT', NOW());
+              END;
