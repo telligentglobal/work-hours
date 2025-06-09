@@ -1,6 +1,7 @@
 package com.telligent.config;
 
 import com.telligent.model.*;
+import com.telligent.model.reference.*;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Component;
 
@@ -28,7 +29,13 @@ public class EntityRegistry {
         entityMap.put("compensation", Compensation.class);
         entityMap.put("compensation_history", CompensationHistory.class);
 
+        entityMap.put("state", State.class);
+        entityMap.put("city", City.class);
 
+        entityMap.put("org1", Org1.class);
+        entityMap.put("org2", Org2.class);
+        entityMap.put("org3", Org3.class);
+        entityMap.put("org4", Org4.class);
 
 
     }

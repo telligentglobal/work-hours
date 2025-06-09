@@ -1,0 +1,35 @@
+package com.telligent.controller;
+
+import com.telligent.repository.HRRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RequestMapping("/api/hr")
+@RestController
+public class HRController {
+
+    @Autowired
+    HRRepository hrRepository;
+
+    @GetMapping(value="getEmployees")
+    public ResponseEntity<?> getEmployees() {
+        return ResponseEntity.ok(hrRepository.getEmployees());
+    }
+
+    @GetMapping(value="getContactData")
+    public ResponseEntity<?> getContactData(@RequestParam("empId") int empID) {
+        return ResponseEntity.ok(hrRepository.getContactData(empID));
+    }
+
+    @GetMapping(value="getContactHistoryData")
+    public ResponseEntity<?> getContactHistoryData(@RequestParam("empId") int empID) {
+        return ResponseEntity.ok(hrRepository.getContactHistoryData(empID));
+    }
+
+    @GetMapping(value="getOrganizationHistoryData")
+    public ResponseEntity<?> getOrganizationHistoryData(@RequestParam("empId") int empID) {
+        return ResponseEntity.ok(hrRepository.getOrganizationHistoryData(empID));
+    }
+
+}

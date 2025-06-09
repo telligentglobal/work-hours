@@ -1,5 +1,7 @@
 package com.telligent.model;
 
+import com.telligent.model.reference.City;
+import com.telligent.model.reference.State;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,11 +25,13 @@ public class ContactBase extends BaseAuditDTO{
     @Column(name = "address_line2", length = 65)
     private String addressLine2;
 
-    @Column(name = "city", length = 65)
-    private String city;
+    @OneToOne
+    @JoinColumn(name = "city", referencedColumnName = "id")
+    private City city;
 
-    @Column(name = "state", length = 65)
-    private String state;
+    @OneToOne
+    @JoinColumn(name = "state", referencedColumnName = "id")
+    private State state;
 
     @Column(name = "zip", length = 65)
     private String zip;

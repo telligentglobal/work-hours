@@ -88,7 +88,11 @@ public class CommonRepository {
                 if (value instanceof String strVal && strVal.contains("%")) {
                     predicates.add(cb.like(cb.lower(path.as(String.class)), strVal.toLowerCase()));
                 } else {
-                    predicates.add(cb.equal(path, value));
+                    if (Boolean.class.equals(path.getJavaType())) {
+                        predicates.add(cb.equal(path, Boolean.valueOf(String.valueOf(value))));
+                    }else{
+                        predicates.add(cb.equal(path, value));
+                    }
                 }
             }
         }
