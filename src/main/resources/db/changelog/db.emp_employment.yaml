@@ -1,0 +1,86 @@
+databaseChangeLog:
+  - changeSet:
+      id: employment-10
+      author: telligentadmin
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: employment
+            schemaName: telligent_service
+
+
+      changes:
+        - createTable:
+            tableName: employment
+            columns:
+              - column:
+                    name: seq_no
+                    type: INT
+                    autoIncrement: true
+                    constraints:
+                      primaryKey: true
+                      nullable: false
+              - column:
+                  name: emp_id
+                  type: VARCHAR(255)
+                  defaultValue: null
+                  constraints:
+                    unique: true
+                    nullable: false
+              - column:
+                  name: effective_date
+                  type: DATE
+                  defaultValue: null
+              - column:
+                  name: status_id
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: change_reason_id
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: classification_id
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: category_id
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: hire_date
+                  type: DATE
+                  defaultValue: null
+              - column:
+                  name: termination_date
+                  type: DATE
+                  defaultValue: null
+              - column:
+                  name: projected_retirement_date
+                  type: DATE
+                  defaultValue: null
+              - column:
+                  name: actual_retirement_date
+                  type: DATE
+                  defaultValue: null
+              - column:
+                  name: comments
+                  type: VARCHAR(150)
+                  defaultValue: null
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+                  defaultValue: null
+              - column:
+                  name: created_date
+                  type: DATETIME(6)
+                  defaultValue: null
+              - column:
+                  name: updated_by
+                  type: VARCHAR(255)
+                  defaultValue: null
+              - column:
+                  name: updated_date
+                  type: DATETIME(6)
+                  defaultValue: null

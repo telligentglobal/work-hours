@@ -37,4 +37,17 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "where oh.emp_id=:empId order by oh.effective_date desc", nativeQuery = true)
     List<Map<String,String>> getOrganizationHistoryData(@Param("empId") int empId);
 
+    @Query(value = "select eh.seq_no seqNo,eh.actual_retirement_date actualRetirementDate,eh.category_id categoryId,eh.change_reason_id changeReasonId,eh.classification_id classificationId,eh.comments,\n" +
+            "eh.effective_date effectiveDate,eh.emp_id empId,eh.hire_date hireDate,eh.projected_retirement_date projectedRetirementDate,eh.status_id statusId,eh.termination_date terminationDate,\n" +
+            "s.value status,\n" +
+            "ca.value category,\n" +
+            "cl.value classification,\n" +
+            "cr.value changeReason\n" +
+            "from employment_history eh \n" +
+            "left join status s on eh.status_id = s.id\n" +
+            "left join category ca on eh.category_id = ca.id\n" +
+            "left join classification cl on eh.classification_id = cl.id\n" +
+            "left join change_reason cr on eh.status_id = cr.id\n" +
+            "where eh.emp_id=:empId order by eh.effective_date desc", nativeQuery = true)
+    List<Map<String,String>> getEmploymentHistoryData(@Param("empId") int empId);
 }

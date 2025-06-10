@@ -23,7 +23,6 @@ databaseChangeLog:
                   name: emp_id
                   type: VARCHAR(45)
                   constraints:
-                    unique: true
                     nullable: false
               - column:
                   name: effective_date

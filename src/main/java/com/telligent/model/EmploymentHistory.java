@@ -1,0 +1,15 @@
+package com.telligent.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+
+@Entity
+@Data
+public class EmploymentHistory extends EmploymentBase{
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "seq_no", nullable = false)
+    private Integer seqNo;
+}

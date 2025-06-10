@@ -24,6 +24,12 @@ databaseChangeLog:
   #  -  include:
   #      file: db.emp_compensation_history.yaml
 #     relativeToChangelogFile: true
+#  - include:
+#       file: db.emp_employment.yaml
+#       relativeToChangelogFile: true
+#  - include:
+#       file: db.emp_employment_history.yaml
+#       relativeToChangelogFile: true
 
 
 
