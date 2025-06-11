@@ -32,6 +32,9 @@ public class EntityRegistry {
         entityMap.put("employment", Employment.class);
         entityMap.put("employment_history", EmploymentHistory.class);
 
+        entityMap.put("emp_relationship", EmpRelationship.class);
+        entityMap.put("emp_relationship_history", EmpRelationshipHistory.class);
+
         entityMap.put("state", State.class);
         entityMap.put("city", City.class);
 
