@@ -1,0 +1,90 @@
+databaseChangeLog:
+  - changeSet:
+      id: emp-relationship-1
+      author: telligentadmin
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: emp_relationship
+            schemaName: telligent_service
+
+
+      changes:
+        - createTable:
+            tableName: emp_relationship
+            columns:
+              - column:
+                    name: seq_no
+                    type: INT
+                    autoIncrement: true
+                    constraints:
+                      primaryKey: true
+                      nullable: false
+              - column:
+                  name: emp_id
+                  type: VARCHAR(255)
+                  defaultValue: null
+                  constraints:
+                    unique: true
+                    nullable: false
+              - column:
+                  name: effective_date
+                  type: DATE
+                  defaultValue: null
+              - column:
+                  name: relative_1
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: relationship_1
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: relative_2
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: relationship_2
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: relative_3
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: relationship_3
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: relative_4
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: relationship_4
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: relative_5
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: relationship_5
+                  type: INT
+                  defaultValue: null
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+                  defaultValue: null
+              - column:
+                  name: created_date
+                  type: DATETIME(6)
+                  defaultValue: null
+              - column:
+                  name: updated_by
+                  type: VARCHAR(255)
+                  defaultValue: null
+              - column:
+                  name: updated_date
+                  type: DATETIME(6)
+                  defaultValue: null

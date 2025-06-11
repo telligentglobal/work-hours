@@ -50,4 +50,27 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "left join change_reason cr on eh.status_id = cr.id\n" +
             "where eh.emp_id=:empId order by eh.effective_date desc", nativeQuery = true)
     List<Map<String,String>> getEmploymentHistoryData(@Param("empId") int empId);
+
+    @Query(value = "select er.seq_no seqNo, er.emp_id empId,er.effective_date effectiveDate,\n" +
+            "er.relative_1,er.relationship_1,er.relative_2,er.relationship_2,er.relative_3,\n" +
+            "er.relationship_3,er.relative_4,er.relationship_4,er.relative_5,er.relationship_5,\n" +
+            "r1.value relationshipValue1,r2.value relationshipValue2,r3.value relationshipValue3,r4.value relationshipValue4,r5.value relationshipValue5,\n" +
+            "concat(p1.emp_id, ' - ', p1.first_name,' ', p1.middle_name, ' ' ,p1.last_name) as fullNameWithEmpId1,\n" +
+            "concat(p2.emp_id, ' - ', p2.first_name,' ', p2.middle_name, ' ' ,p2.last_name) as fullNameWithEmpId2,\n" +
+            "concat(p3.emp_id, ' - ', p3.first_name,' ', p3.middle_name, ' ' ,p3.last_name) as fullNameWithEmpId3,\n" +
+            "concat(p4.emp_id, ' - ', p4.first_name,' ', p4.middle_name, ' ' ,p4.last_name) as fullNameWithEmpId4,\n" +
+            "concat(p5.emp_id, ' - ', p5.first_name,' ', p5.middle_name, ' ' ,p5.last_name) as fullNameWithEmpId5\n" +
+            "from emp_relationship_history er\n" +
+            "left join relationship r1 on r1.id=er.relationship_1\n" +
+            "left join relationship r2 on r2.id=er.relationship_2\n" +
+            "left join relationship r3 on r3.id=er.relationship_3\n" +
+            "left join relationship r4 on r4.id=er.relationship_4\n" +
+            "left join relationship r5 on r5.id=er.relationship_5\n" +
+            "left join person p1 on p1.emp_id=er.relative_1\n" +
+            "left join person p2 on p2.emp_id=er.relative_2\n" +
+            "left join person p3 on p3.emp_id=er.relative_3\n" +
+            "left join person p4 on p4.emp_id=er.relative_4\n" +
+            "left join person p5 on p5.emp_id=er.relative_5\n" +
+            "where empId=:empId order by er.effective_date desc\n", nativeQuery = true)
+    List<Map<String,String>> getEmpRelationshipHistoryData(@Param("empId") int empId);
 }

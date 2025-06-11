@@ -37,4 +37,9 @@ public class HRController {
         return ResponseEntity.ok(hrRepository.getEmploymentHistoryData(empID));
     }
 
+    @GetMapping(value="getEmpRelationshipHistoryData")
+    public ResponseEntity<?> getEmpRelationshipHistoryData(@RequestParam("empId") int empID) {
+        return ResponseEntity.ok(hrRepository.getEmpRelationshipHistoryData(empID));
+    }
+
 }

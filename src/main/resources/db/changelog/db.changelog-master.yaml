@@ -31,5 +31,12 @@ databaseChangeLog:
 #       file: db.emp_employment_history.yaml
 #       relativeToChangelogFile: true
 
+  - include:
+       file: db.emp_relationship.yaml
+       relativeToChangelogFile: true
+  - include:
+       file: db.emp_relationship_history.yaml
+       relativeToChangelogFile: true
+
 
 
