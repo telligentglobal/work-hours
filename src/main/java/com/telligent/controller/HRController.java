@@ -17,6 +17,11 @@ public class HRController {
         return ResponseEntity.ok(hrRepository.getEmployees());
     }
 
+    @GetMapping(value="getDisplayPersonData")
+    public ResponseEntity<?> getDisplayPersonData(@RequestParam("empId") int empID) {
+        return ResponseEntity.ok(hrRepository.getDisplayPersonData(empID));
+    }
+
     @GetMapping(value="getContactData")
     public ResponseEntity<?> getContactData(@RequestParam("empId") int empID) {
         return ResponseEntity.ok(hrRepository.getContactData(empID));

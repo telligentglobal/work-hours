@@ -47,6 +47,7 @@ public class EntityRegistry {
         entityMap.put("category", Category.class);
         entityMap.put("classification", Classification.class);
         entityMap.put("change_reason", ChangeReason.class);
+        entityMap.put("relationship", Relationship.class);
 
     }
 

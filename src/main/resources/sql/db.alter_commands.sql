@@ -63,4 +63,6 @@ ALTER TABLE `team`
 CHANGE COLUMN `isActive` `is_active` TINYINT(1) NULL DEFAULT NULL ;
 ALTER TABLE `classification`
 CHANGE COLUMN `isActive` `is_active` TINYINT(1) NULL DEFAULT NULL ;
+ALTER TABLE `relationship`
+CHANGE COLUMN `isActive` `is_active` TINYINT(1) NULL DEFAULT NULL ;
 

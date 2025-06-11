@@ -16,6 +16,21 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
     @Query(value = "select emp_id as empId,concat(emp_id, ' - ', first_name,' ', middle_name, ' ' ,last_name) as fullNameWithEmpId from person;", nativeQuery = true)
     List<Map<String,String>> getEmployees();
 
+    @Query(value = "SELECT p.seq_no seqNo, p.emp_id empId,concat(first_name,' ', middle_name, ' ' ,last_name) as fullName,p.picture picture, IFNULL(NULLIF(org_data.org, ''), 'To be updated') AS org, IFNULL(NULLIF(org_data.team, ''), 'To be updated') AS team\n" +
+            "FROM person p\n" +
+            "JOIN (\n" +
+            "  SELECT o.emp_id,CONCAT_WS(', ', org1.value, org2.value, org3.value, org4.value) AS org,team.team_name AS team\n" +
+            "  FROM organization o\n" +
+            "  LEFT JOIN org1 ON org1.id = o.org_level_1\n" +
+            "  LEFT JOIN org2 ON org2.id = o.org_level_2\n" +
+            "  LEFT JOIN org3 ON org3.id = o.org_level_3\n" +
+            "  LEFT JOIN org4 ON org4.id = o.org_level_4\n" +
+            "  LEFT JOIN team ON team.team_id = o.team\n" +
+            "  WHERE o.emp_id = :empId\n" +
+            ") AS org_data ON p.emp_id = org_data.emp_id\n" +
+            "WHERE p.emp_id = :empId",nativeQuery = true)
+    List<Map<String,String>> getDisplayPersonData(@Param("empId") int empId);
+
     @Query(value = "select seq_no seqNo, effective_date effectiveDate, address_line1 addressLine1, address_line2 addressLine2, zip, work_phone workPhone,work_mobile_phone workMobilePhone, email, comments,city,state from contact contact\n" +
             "where emp_id=:empId order by effective_date desc", nativeQuery = true)
     List<Map<String,String>> getContactData(@Param("empId") int empId);
@@ -52,8 +67,8 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
     List<Map<String,String>> getEmploymentHistoryData(@Param("empId") int empId);
 
     @Query(value = "select er.seq_no seqNo, er.emp_id empId,er.effective_date effectiveDate,\n" +
-            "er.relative_1,er.relationship_1,er.relative_2,er.relationship_2,er.relative_3,\n" +
-            "er.relationship_3,er.relative_4,er.relationship_4,er.relative_5,er.relationship_5,\n" +
+            "er.relative_1 relative1,er.relationship_1 relationship1,er.relative_2 relative2,er.relationship_2 relationship2,er.relative_3 relative3,\n" +
+            "er.relationship_3 relationship3,er.relative_4 relative4,er.relationship_4 relationship4,er.relative_5 relative5,er.relationship_5 relationship5,\n" +
             "r1.value relationshipValue1,r2.value relationshipValue2,r3.value relationshipValue3,r4.value relationshipValue4,r5.value relationshipValue5,\n" +
             "concat(p1.emp_id, ' - ', p1.first_name,' ', p1.middle_name, ' ' ,p1.last_name) as fullNameWithEmpId1,\n" +
             "concat(p2.emp_id, ' - ', p2.first_name,' ', p2.middle_name, ' ' ,p2.last_name) as fullNameWithEmpId2,\n" +
@@ -71,6 +86,6 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "left join person p3 on p3.emp_id=er.relative_3\n" +
             "left join person p4 on p4.emp_id=er.relative_4\n" +
             "left join person p5 on p5.emp_id=er.relative_5\n" +
-            "where empId=:empId order by er.effective_date desc\n", nativeQuery = true)
+            "where er.emp_id=:empId order by er.effective_date desc\n", nativeQuery = true)
     List<Map<String,String>> getEmpRelationshipHistoryData(@Param("empId") int empId);
 }

@@ -26,7 +26,6 @@ databaseChangeLog:
                   type: VARCHAR(255)
                   defaultValue: null
                   constraints:
-                    unique: true
                     nullable: false
               - column:
                   name: effective_date
