@@ -49,6 +49,12 @@ public class EntityRegistry {
         entityMap.put("change_reason", ChangeReason.class);
         entityMap.put("relationship", Relationship.class);
 
+        entityMap.put("payStructure", PayStructure.class);
+        entityMap.put("grade", Grade.class);
+        entityMap.put("job", Job.class);
+        entityMap.put("step", Step.class);
+
+
     }
 
     public Class<?> getEntityClass(String name) {
