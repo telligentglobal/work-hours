@@ -36,4 +36,19 @@ public class AdminController {
         return ResponseEntity.ok(adminRepository.getTeams());
     }
 
+    @GetMapping(value="getPayGroups")
+    public ResponseEntity<?> getPayGroups() {
+        return ResponseEntity.ok(adminRepository.getPayGroups());
+    }
+
+    @GetMapping(value="getPayEntities")
+    public ResponseEntity<?> getPayEntities() {
+        return ResponseEntity.ok(adminRepository.getPayEntities());
+    }
+
+    @GetMapping(value="getPayStructures")
+    public ResponseEntity<?> getPayStructures() {
+        return ResponseEntity.ok(adminRepository.getPayStructures());
+    }
+
 }

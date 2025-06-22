@@ -48,6 +48,9 @@ public class EntityRegistry {
         entityMap.put("classification", Classification.class);
         entityMap.put("change_reason", ChangeReason.class);
         entityMap.put("relationship", Relationship.class);
+        entityMap.put("payGroup", PayGroup.class);
+        entityMap.put("payEntity", PayEntity.class);
+        entityMap.put("payStructure", PayStructure.class);
 
         entityMap.put("payStructure", PayStructure.class);
         entityMap.put("grade", Grade.class);
