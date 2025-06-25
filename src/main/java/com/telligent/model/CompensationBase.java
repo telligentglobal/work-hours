@@ -26,29 +26,14 @@ public class CompensationBase extends BaseAuditDTO{
     @Column(name = "pay_structure")
     private String payStructure;
 
-    @Column(name = "job")
-    private String job;
-
-    @Column(name = "grade")
-    private String grade;
-
-    @Column(name = "step")
-    private String step;
-
     @Column(name = "pay_type")
     private String payType;
-
-    @Column(name = "full_time_equivalent")
-    private String fullTimeEquivalent;
 
     @Column(name = "basic_pay", precision = 19, scale = 4)
     private BigDecimal basicPay;
 
     @Column(name = "allowances", precision = 19, scale = 4)
     private BigDecimal allowances;
-
-    @Column(name = "gross_pay", precision = 19, scale = 4)
-    private BigDecimal grossPay;
 
     @Column(name = "comments")
     private String comments;

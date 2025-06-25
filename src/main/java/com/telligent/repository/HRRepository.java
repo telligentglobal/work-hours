@@ -88,4 +88,15 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "left join person p5 on p5.emp_id=er.relative_5\n" +
             "where er.emp_id=:empId order by er.effective_date desc\n", nativeQuery = true)
     List<Map<String,String>> getEmpRelationshipHistoryData(@Param("empId") int empId);
+
+    @Query(value = "select ch.seq_no seqNo,ch.effective_date effectiveDate,pay_entity payEntity,pe.value payEntityLabel,pay_group payGroup,pg.value payGroupLabel,\n" +
+            "pay_structure payStructure,ps.pay_structure_name payStructureLabel, pay_type payType,\n" +
+            "case when pay_type='hs' then 'Hourly / Salaried' else 'Full Time Equivalent' end as payTypeLabel,\n" +
+            "case when ch.basic_pay != 0 then 'Yes' else 'No' end override,\n"+
+            "IFNULL(ch.basic_pay, 0) AS basicPay, IFNULL(ch.allowances, 0) AS allowances,comments from compensation_history ch\n" +
+            "left join pay_group pg on pg.id=ch.pay_group\n" +
+            "left join pay_entity pe on pe.id=ch.pay_entity\n" +
+            "left join pay_structure ps on ps.id=ch.pay_structure\n"+
+            "where ch.emp_id=:empId order by ch.effective_date desc\n", nativeQuery = true)
+    List<Map<String,String>> getCompensationHistoryData(@Param("empId") int empId);
 }

@@ -1,6 +1,6 @@
 databaseChangeLog:
   - changeSet:
-      id: compensation-1
+      id: compensation-2
       author: telligentadmin
       preConditions:
         onFail: MARK_RAN
@@ -45,23 +45,7 @@ databaseChangeLog:
                   type: VARCHAR(65)
                   defaultValue: null
               - column:
-                  name: job
-                  type: VARCHAR(65)
-                  defaultValue: null
-              - column:
-                  name: grade
-                  type: VARCHAR(65)
-                  defaultValue: null
-              - column:
-                  name: step
-                  type: VARCHAR(65)
-                  defaultValue: null
-              - column:
                   name: pay_type
-                  type: VARCHAR(65)
-                  defaultValue: null
-              - column:
-                  name: full_time_equivalent
                   type: VARCHAR(65)
                   defaultValue: null
               - column:
@@ -71,10 +55,6 @@ databaseChangeLog:
               - column:
                   name: allowances
                   type:  DECIMAL(19,4)
-                  defaultValue: null
-              - column:
-                  name: gross_pay
-                  type: DECIMAL(19,4)
                   defaultValue: null
               - column:
                   name: comments
