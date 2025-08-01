@@ -51,4 +51,9 @@ public class HRController {
     public ResponseEntity<?> getCompensationHistoryData(@RequestParam("empId") int empID) {
         return ResponseEntity.ok(hrRepository.getCompensationHistoryData(empID));
     }
+
+    @GetMapping(value = "getTotalAllowance")
+    public ResponseEntity<?> getTotalAllowance(@RequestParam("payId") int payId) {
+        return ResponseEntity.ok(hrRepository.getTotalAllowance(payId));
+    }
 }

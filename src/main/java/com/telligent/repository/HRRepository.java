@@ -99,4 +99,10 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "left join pay_structure ps on ps.id=ch.pay_structure\n"+
             "where ch.emp_id=:empId order by ch.effective_date desc\n", nativeQuery = true)
     List<Map<String,String>> getCompensationHistoryData(@Param("empId") int empId);
+
+    @Query(value = "SELECT SUM(COALESCE(allowance_1, 0) + COALESCE(allowance_2, 0) + COALESCE(allowance_3, 0) + COALESCE(allowance_4, 0)+ " +
+            "COALESCE(allowance_5, 0) + COALESCE(allowance_6, 0) + COALESCE(allowance_7, 0) + COALESCE(allowance_8, 0)" +
+            "+COALESCE(allowance_9, 0) + COALESCE(allowance_10, 0) + COALESCE(allowance_11, 0) + COALESCE(allowance_12, 0)) " +
+            "FROM pay_structure where id=:payId", nativeQuery = true)
+    Integer getTotalAllowance(@Param("payId") int payId);
 }
