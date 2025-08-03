@@ -18,7 +18,7 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
 
     @Query(value = "SELECT p.seq_no seqNo, p.emp_id empId,concat(first_name,' ', middle_name, ' ' ,last_name) as fullName,p.picture picture, IFNULL(NULLIF(org_data.org, ''), 'To be updated') AS org, IFNULL(NULLIF(org_data.team, ''), 'To be updated') AS team\n" +
             "FROM person p\n" +
-            "JOIN (\n" +
+            "LEFT JOIN (\n" +
             "  SELECT o.emp_id,CONCAT_WS(', ', org1.value, org2.value, org3.value, org4.value) AS org,team.team_name AS team\n" +
             "  FROM organization o\n" +
             "  LEFT JOIN org1 ON org1.id = o.org_level_1\n" +
