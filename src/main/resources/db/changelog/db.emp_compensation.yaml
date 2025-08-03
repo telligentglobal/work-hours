@@ -76,6 +76,10 @@ databaseChangeLog:
                   name: updated_date
                   type: DATETIME(6)
                   defaultValue: null
+              - column:
+                  name: override
+                  type: TINYINT(1)
+                  defaultValue: null
 
   #- changeSet:
          #   id: add-compensation-triggers

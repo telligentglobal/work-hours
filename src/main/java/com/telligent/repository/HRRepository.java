@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -88,12 +89,11 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "left join person p5 on p5.emp_id=er.relative_5\n" +
             "where er.emp_id=:empId order by er.effective_date desc\n", nativeQuery = true)
     List<Map<String,String>> getEmpRelationshipHistoryData(@Param("empId") int empId);
-
     @Query(value = "select ch.seq_no seqNo,ch.effective_date effectiveDate,pay_entity payEntity,pe.value payEntityLabel,pay_group payGroup,pg.value payGroupLabel,\n" +
             "pay_structure payStructure,ps.pay_structure_name payStructureLabel, pay_type payType,\n" +
             "case when pay_type='hs' then 'Hourly / Salaried' else 'Full Time Equivalent' end as payTypeLabel,\n" +
             "case when ch.basic_pay != 0 then 'Yes' else 'No' end override,\n"+
-            "IFNULL(ch.basic_pay, 0) AS basicPay, IFNULL(ch.allowances, 0) AS allowances,comments from compensation_history ch\n" +
+            "IFNULL(ch.basic_pay, 0) AS basicPay, IFNULL(ch.allowances, 0) AS allowances,comments,override from compensation_history ch\n" +
             "left join pay_group pg on pg.id=ch.pay_group\n" +
             "left join pay_entity pe on pe.id=ch.pay_entity\n" +
             "left join pay_structure ps on ps.id=ch.pay_structure\n"+
@@ -102,7 +102,8 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
 
     @Query(value = "SELECT SUM(COALESCE(allowance_1, 0) + COALESCE(allowance_2, 0) + COALESCE(allowance_3, 0) + COALESCE(allowance_4, 0)+ " +
             "COALESCE(allowance_5, 0) + COALESCE(allowance_6, 0) + COALESCE(allowance_7, 0) + COALESCE(allowance_8, 0)" +
-            "+COALESCE(allowance_9, 0) + COALESCE(allowance_10, 0) + COALESCE(allowance_11, 0) + COALESCE(allowance_12, 0)) " +
+            "+COALESCE(allowance_9, 0) + COALESCE(allowance_10, 0) + COALESCE(allowance_11, 0) + COALESCE(allowance_12, 0)) as allowances, " +
+            "case when default_base_pay='min' then min_base_pay when default_base_pay='max' then max_base_pay else mid_point_pay end as basePay " +
             "FROM pay_structure where id=:payId", nativeQuery = true)
-    Integer getTotalAllowance(@Param("payId") int payId);
+    Object[] getTotalAllowance(@Param("payId") int payId);
 }

@@ -38,4 +38,6 @@ public class CompensationBase extends BaseAuditDTO{
     @Column(name = "comments")
     private String comments;
 
+    private String override;
+
 }
