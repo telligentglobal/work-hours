@@ -1,16 +1,15 @@
-package com.telligent.model;
+package com.telligent.model.hr;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import java.time.LocalDateTime;
 
-@Data
+
 @Entity
-public class Organization extends OrganizationBase{
+@Data
+public class EmploymentHistory extends EmploymentBase{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "seq_no")
+    @Column(name = "seq_no", nullable = false)
     private Integer seqNo;
-
 }

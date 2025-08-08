@@ -38,5 +38,6 @@ databaseChangeLog:
 #       file: db.emp_relationship_history.yaml
 #       relativeToChangelogFile: true
 
-
-
+  - include:
+       file: db.emp_work_hour_details.yaml
+       relativeToChangelogFile: true

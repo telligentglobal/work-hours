@@ -1,13 +1,15 @@
-package com.telligent.model;
+package com.telligent.model.hr;
 
 import jakarta.persistence.*;
 import lombok.Data;
 
-@Entity (name = "organization_history")
-public class OrganizationHistory extends OrganizationBase{
+@Data
+@Entity
+public class Organization extends OrganizationBase{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "seq_no")
     private Integer seqNo;
+
 }

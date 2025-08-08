@@ -1,14 +1,11 @@
-package com.telligent.model;
+package com.telligent.model.hr;
 
 import jakarta.persistence.*;
-import lombok.*;
-
-import java.time.LocalDateTime;
-import java.util.Date;
+import lombok.Data;
 
 @Entity
 @Data
-public class Contact extends ContactBase{
+public class Compensation extends CompensationBase{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

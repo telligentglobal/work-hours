@@ -1,5 +1,6 @@
-package com.telligent.model;
+package com.telligent.model.hr;
 
+import com.telligent.model.BaseAuditDTO;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -9,7 +10,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class OrganizationBase extends BaseAuditDTO{
+public class OrganizationBase extends BaseAuditDTO {
 
     @Column(name = "emp_id", length = 45, unique = true)
     private String empId;

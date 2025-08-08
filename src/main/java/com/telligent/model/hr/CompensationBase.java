@@ -1,5 +1,6 @@
-package com.telligent.model;
+package com.telligent.model.hr;
 
+import com.telligent.model.BaseAuditDTO;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
 import lombok.AllArgsConstructor;
@@ -12,7 +13,7 @@ import java.math.BigDecimal;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class CompensationBase extends BaseAuditDTO{
+public class CompensationBase extends BaseAuditDTO {
 
     @Column(name = "emp_id", length = 255, unique = true)
     private String empId;

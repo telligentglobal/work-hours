@@ -1,7 +1,9 @@
 package com.telligent.config;
 
 import com.telligent.model.*;
+import com.telligent.model.hr.*;
 import com.telligent.model.reference.*;
+import com.telligent.model.timesheet.EmpWorkHourDetails;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Component;
 
@@ -56,6 +58,8 @@ public class EntityRegistry {
         entityMap.put("grade", Grade.class);
         entityMap.put("job", Job.class);
         entityMap.put("step", Step.class);
+
+        entityMap.put("empWorkHourDetails", EmpWorkHourDetails.class);
 
 
     }

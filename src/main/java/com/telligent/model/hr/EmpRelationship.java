@@ -1,4 +1,4 @@
-package com.telligent.model;
+package com.telligent.model.hr;
 
 import jakarta.persistence.*;
 import lombok.Data;
@@ -6,7 +6,7 @@ import lombok.Data;
 
 @Entity
 @Data
-public class EmpRelationshipHistory extends EmpRelationshipBase{
+public class EmpRelationship extends EmpRelationshipBase{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

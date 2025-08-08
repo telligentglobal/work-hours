@@ -4,7 +4,7 @@ package com.telligent.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.telligent.config.EntityRegistry;
 import com.telligent.dto.DataRequest;
-import com.telligent.model.Person;
+import com.telligent.model.hr.Person;
 import com.telligent.repository.CommonRepository;
 import com.telligent.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;

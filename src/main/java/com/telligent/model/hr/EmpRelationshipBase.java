@@ -1,18 +1,17 @@
-package com.telligent.model;
+package com.telligent.model.hr;
 
+import com.telligent.model.BaseAuditDTO;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.sql.Date;
-
 @MappedSuperclass
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class EmpRelationshipBase extends BaseAuditDTO{
+public class EmpRelationshipBase extends BaseAuditDTO {
 
     @Column(name = "emp_id", length = 255, unique = true)
     private String empId;

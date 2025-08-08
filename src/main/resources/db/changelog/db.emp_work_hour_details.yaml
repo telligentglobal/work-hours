@@ -1,0 +1,87 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-emp-work-hour-details-table-1
+      author: telligentadmin
+      changes:
+        - createTable:
+            tableName: emp_work_hour_details
+            columns:
+              - column:
+                  name: id
+                  type: INT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: job_name
+                  type: VARCHAR(45)
+
+              - column:
+                  name: job_run_date
+                  type: DATETIME
+
+              - column:
+                  name: run_by
+                  type: VARCHAR(45)
+
+              - column:
+                  name: emp_id
+                  type: CHAR(45)
+
+              - column:
+                  name: punch_date
+                  type: DATE
+
+              - column:
+                  name: check_in_time
+                  type: DATETIME
+
+              - column:
+                  name: break_out
+                  type: DATETIME
+
+              - column:
+                  name: break_in
+                  type: DATETIME
+
+              - column:
+                  name: break_hours
+                  type: FLOAT
+
+              - column:
+                  name: check_out_time
+                  type: DATETIME
+
+              - column:
+                  name: no_of_valid_punches
+                  type: INT
+
+              - column:
+                  name: no_of_reject_punches
+                  type: INT
+
+              - column:
+                  name: work_hours
+                  type: FLOAT
+
+              - column:
+                  name: comments
+                  type: VARCHAR(200)
+
+              - column:
+                  name: status
+                  type: VARCHAR(45)
+
+              - column:
+                  name: shift_no
+                  type: INT
+
+              - column:
+                  name: time_type
+                  type: VARCHAR(20)
+
+              - column:
+                  name: is_manual
+                  type: INT

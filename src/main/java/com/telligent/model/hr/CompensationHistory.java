@@ -1,12 +1,10 @@
-package com.telligent.model;
+package com.telligent.model.hr;
 
 import jakarta.persistence.*;
-import lombok.Data;
 
 
-@Entity
-@Data
-public class Employment extends EmploymentBase{
+@Entity (name = "compensation_history")
+public class CompensationHistory extends CompensationBase{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -1,20 +1,18 @@
-package com.telligent.model;
+package com.telligent.model.hr;
 
+import com.telligent.model.BaseAuditDTO;
 import com.telligent.model.reference.City;
 import com.telligent.model.reference.State;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.time.LocalDateTime;
 
 @MappedSuperclass
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ContactBase extends BaseAuditDTO{
+public class ContactBase extends BaseAuditDTO {
 
     @Column(name = "emp_id", length = 255, unique = true)
     private String empId;
