@@ -58,6 +58,7 @@ public class EntityRegistry {
         entityMap.put("grade", Grade.class);
         entityMap.put("job", Job.class);
         entityMap.put("step", Step.class);
+        entityMap.put("timeCode", TimeCode.class);
 
         entityMap.put("empWorkHourDetails", EmpWorkHourDetails.class);
 

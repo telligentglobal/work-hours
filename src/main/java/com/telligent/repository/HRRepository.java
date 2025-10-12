@@ -104,4 +104,15 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "case when default_base_pay='min' then min_base_pay when default_base_pay='max' then max_base_pay else mid_point_pay end as basePay " +
             "FROM pay_structure where id=:payId", nativeQuery = true)
     Object[] getTotalAllowance(@Param("payId") int payId);
+
+    @Query(value = "SELECT o.emp_id,org1.id orgLevel1Id,org2.id orgLevel2Id,org3.id orgLevel3Id,org4.id orgLevel4Id," +
+            " org1.value orgLevel1, org2.value orgLevel2, org3.value orgLevel3, org4.value orgLevel4,team.team_id AS teamId,team.team_name AS team\n" +
+            "  FROM organization o\n" +
+            "  LEFT JOIN org1 ON org1.id = o.org_level_1\n" +
+            "  LEFT JOIN org2 ON org2.id = o.org_level_2\n" +
+            "  LEFT JOIN org3 ON org3.id = o.org_level_3\n" +
+            "  LEFT JOIN org4 ON org4.id = o.org_level_4\n" +
+            "  LEFT JOIN team ON team.team_id = o.team\n" +
+            "  WHERE o.emp_id = :empId",nativeQuery = true)
+    Map<String,String> getOrgForEmpId(@Param("empId") int empId);
 }
