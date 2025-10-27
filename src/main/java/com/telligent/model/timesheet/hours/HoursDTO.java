@@ -1,0 +1,31 @@
+package com.telligent.model.timesheet.hours;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Entity(name = "emp_work_hour_details")
+@Data
+
+public class HoursDTO {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", updatable = false)
+    private int id;
+    private String empId;
+    private String JobName;
+    private String punchDate;
+    private String timeType;
+    private String breakHours;
+    private String checkInTime;
+    private String breakOut;
+    private String breakIn;
+    private String checkOutTime;
+    private String orgLevel1;
+    private String orgLevel2;
+    private String orgLevel3;
+    private String orgLevel4;
+    private String team;
+
+}
