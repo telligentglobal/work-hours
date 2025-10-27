@@ -19,13 +19,11 @@ public class HoursController {
         this.service = service;
     }
 
-    @PostMapping
+    @PostMapping(value = "save")
     @ResponseStatus(HttpStatus.CREATED)
     public List<HoursDTO> saveTimeSheetHours(@RequestBody List<HoursDTO> entries) {
         return service.saveOrUpdate(entries);
     }
-
-
 
     @GetMapping
     public List<HoursDTO> list() {
