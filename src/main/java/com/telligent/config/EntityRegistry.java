@@ -59,6 +59,8 @@ public class EntityRegistry {
         entityMap.put("job", Job.class);
         entityMap.put("step", Step.class);
         entityMap.put("timeCode", TimeCode.class);
+        entityMap.put("clocks", Clocks.class);
+        entityMap.put("clockGroup", ClockGroup.class);
 
         entityMap.put("empWorkHourDetails", EmpWorkHourDetails.class);
 
