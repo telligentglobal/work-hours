@@ -51,4 +51,14 @@ public class AdminController {
         return ResponseEntity.ok(adminRepository.getPayStructures());
     }
 
+    @GetMapping(value="getClocks")
+    public ResponseEntity<?> getClocks() {
+        return ResponseEntity.ok(adminRepository.getClocks());
+    }
+
+    @GetMapping(value="getParentClockGroups")
+    public ResponseEntity<?> getParentClockGroups() {
+        return ResponseEntity.ok(adminRepository.getParentClockGroups());
+    }
+
 }

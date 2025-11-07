@@ -34,4 +34,10 @@ public interface AdminRepository extends JpaRepository<DummyEntity, Long> {
     @Query(value = "select id,pay_structure_name value from pay_structure where is_active=1 order by description", nativeQuery = true)
     List<Map<String,String>> getPayStructures();
 
+    @Query(value = "select clock_id id,alias label from clocks where is_active=1 order by alias", nativeQuery = true)
+    List<Map<String,String>> getClocks();
+
+    @Query(value = "select id,clock_group_id value from clock_group where is_active=1 and is_parent=1 order by clock_group_id", nativeQuery = true)
+    List<Map<String,String>> getParentClockGroups();
+
 }

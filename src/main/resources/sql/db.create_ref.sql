@@ -87,7 +87,7 @@ CREATE TABLE `clock_group` (
   `updated_by` varchar(45) DEFAULT NULL,
   `start_date` datetime DEFAULT NULL,
   `end_date` datetime DEFAULT NULL,
-  `clock_ids` varchar(45) DEFAULT NULL,
+  `clock_ids` varchar(1000) DEFAULT NULL,
   `parent_clock_group_id` varchar(45) DEFAULT NULL,
   `is_parent` tinyint(1) DEFAULT NULL,
   `is_dummy` tinyint(1) DEFAULT NULL,
