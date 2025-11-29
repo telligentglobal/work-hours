@@ -180,3 +180,33 @@ CREATE TABLE `holiday_calendar` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_value` (`value`)
 ) ;
+
+CREATE TABLE `emp_attendance` (
+  `seq_no` INT NOT NULL AUTO_INCREMENT,
+  `emp_id` VARCHAR(45) NOT NULL,
+  `effective_date` DATETIME DEFAULT NULL,
+  `clock_group` VARCHAR(45) DEFAULT NULL,
+  `attendance_group` VARCHAR(45) DEFAULT NULL,
+  `can_see_self` VARCHAR(45) DEFAULT NULL,
+  `attendance_exempt_reason` VARCHAR(45) DEFAULT NULL,
+  `time_calculation_group` VARCHAR(45) DEFAULT NULL,
+  `comments` VARCHAR(150) DEFAULT NULL,
+  `updated_date` DATETIME DEFAULT NULL,
+  `updated_by` VARCHAR(45) DEFAULT NULL,
+  PRIMARY KEY (`seq_no`)
+);
+
+CREATE TABLE `emp_attendance_his` (
+  `seq_no` INT NOT NULL AUTO_INCREMENT,
+  `emp_id` VARCHAR(45) NOT NULL,
+  `effective_date` DATETIME DEFAULT NULL,
+  `clock_group` VARCHAR(45) DEFAULT NULL,
+  `attendance_group` VARCHAR(45) DEFAULT NULL,
+  `can_see_self` VARCHAR(45) DEFAULT NULL,
+  `attendance_exempt_reason` VARCHAR(45) DEFAULT NULL,
+  `time_calculation_group` VARCHAR(45) DEFAULT NULL,
+  `comments` VARCHAR(150) DEFAULT NULL,
+  `updated_date` DATETIME DEFAULT NULL,
+  `updated_by` VARCHAR(45) DEFAULT NULL,
+  PRIMARY KEY (`seq_no`)
+);
