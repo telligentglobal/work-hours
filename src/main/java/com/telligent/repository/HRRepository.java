@@ -98,6 +98,29 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "where ch.emp_id=:empId order by ch.effective_date desc\n", nativeQuery = true)
     List<Map<String,String>> getCompensationHistoryData(@Param("empId") int empId);
 
+
+    @Query(value = "SELECT \n" +
+            "    seq_no seqNo,\n" +
+            "    emp_id empId,\n" +
+            "    DATE(effective_date) effectiveDate,\n" +
+            "    clock_group clockGroup,\n" +
+            "    cg.clock_group_id clockGroupName,\n" +
+            "    attendance_group attendanceGroup,\n" +
+            "    attendance_group_name attendanceGroupName,\n" +
+            "    can_see_self canSeeSelf,\n" +
+            "    attendance_exempt_reason attendanceExemptReason,\n" +
+            "    aer.value attendanceExemptReasonValue,\n" +
+            "    time_calculation_group timeCalculcationGroup,\n" +
+            "    time_calculation_name timeCalculationName,\n" +
+            "    comments\n" +
+            "FROM emp_attendance_his \n" +
+            "left join clock_group cg on cg.id = clock_group\n" +
+            "left join attendance_group ag on ag.id=attendance_group\n" +
+            "left join attendance_exempt_reason aer on aer.id=attendance_exempt_reason\n" +
+            "left join punch_handling_rules phr on phr.id=time_calculation_group\n" +
+            "where emp_id=:empId order by effective_date desc", nativeQuery = true)
+    List<Map<String,String>> getEmpAttendanceHistory(@Param("empId") int empId);
+
     @Query(value = "SELECT SUM(COALESCE(allowance_1, 0) + COALESCE(allowance_2, 0) + COALESCE(allowance_3, 0) + COALESCE(allowance_4, 0)+ " +
             "COALESCE(allowance_5, 0) + COALESCE(allowance_6, 0) + COALESCE(allowance_7, 0) + COALESCE(allowance_8, 0)" +
             "+COALESCE(allowance_9, 0) + COALESCE(allowance_10, 0) + COALESCE(allowance_11, 0) + COALESCE(allowance_12, 0)) as allowances, " +

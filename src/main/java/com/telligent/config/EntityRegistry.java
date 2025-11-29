@@ -3,6 +3,7 @@ package com.telligent.config;
 import com.telligent.model.*;
 import com.telligent.model.hr.*;
 import com.telligent.model.reference.*;
+import com.telligent.model.timesheet.EmpAttendance;
 import com.telligent.model.timesheet.EmpWorkHourDetails;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Component;
@@ -36,6 +37,8 @@ public class EntityRegistry {
 
         entityMap.put("emp_relationship", EmpRelationship.class);
         entityMap.put("emp_relationship_history", EmpRelationshipHistory.class);
+
+        entityMap.put("emp_attendance", EmpAttendance.class);
 
         entityMap.put("state", State.class);
         entityMap.put("city", City.class);
