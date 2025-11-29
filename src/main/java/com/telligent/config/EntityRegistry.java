@@ -61,10 +61,12 @@ public class EntityRegistry {
         entityMap.put("timeCode", TimeCode.class);
         entityMap.put("clocks", Clocks.class);
         entityMap.put("clockGroup", ClockGroup.class);
+        entityMap.put("attendanceGroup", AttendanceGroup.class);
+        entityMap.put("attendanceExemptReason", AttendanceExemptReason.class);
+        entityMap.put("punchHandlingRules", PunchHandlingRules.class);
+        entityMap.put("holidayCalendar", HolidayCalendar.class);
 
         entityMap.put("empWorkHourDetails", EmpWorkHourDetails.class);
-
-
     }
 
     public Class<?> getEntityClass(String name) {

@@ -94,3 +94,89 @@ CREATE TABLE `clock_group` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_clock_group_id` (`clock_group_id`)
 );
+
+CREATE TABLE `punch_handling_rules` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `value` VARCHAR(100) DEFAULT NULL,
+  `description` VARCHAR(300) DEFAULT NULL,
+  `time_calculation_name` VARCHAR(45) DEFAULT NULL,
+  `time_calculation_method` VARCHAR(45) DEFAULT NULL,
+  `max_shift_hours` FLOAT DEFAULT NULL,
+  `no_of_breaks_allowed` INT DEFAULT NULL,
+  `min_hours_before_first_break` FLOAT DEFAULT NULL,
+  `deduct_first_break_hours` VARCHAR(45) DEFAULT NULL,
+  `min_first_break_hours` FLOAT DEFAULT NULL,
+  `min_hours_before_second_break` FLOAT DEFAULT NULL,
+  `deduct_second_break_hours` VARCHAR(45) DEFAULT NULL,
+  `min_second_break_hours` FLOAT DEFAULT NULL,
+  `min_hour_before_shift_end` FLOAT DEFAULT NULL,
+  `must_arrive_before` VARCHAR(45) DEFAULT NULL,
+  `must_not_leave_before` VARCHAR(45) DEFAULT NULL,
+  `apply_late_early_rule` TINYINT(1) DEFAULT NULL,
+  `shift_start_time_range_from` VARCHAR(45) DEFAULT NULL,
+  `shift_start_time_range_to` VARCHAR(45) DEFAULT NULL,
+  `break_start_time_range_from` VARCHAR(45) DEFAULT NULL,
+  `break_start_time_range_to` VARCHAR(45) DEFAULT NULL,
+  `shift_end_time_range_from` VARCHAR(45) DEFAULT NULL,
+  `shift_end_time_range_to` VARCHAR(45) DEFAULT NULL,
+  `min_no_of_valid_punches` INT DEFAULT NULL,
+  `is_active` TINYINT(1) DEFAULT NULL,
+  `updated_date` DATETIME DEFAULT NULL,
+  `updated_by` VARCHAR(45) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_time_calculation_name` (`time_calculation_name`)
+);
+
+CREATE TABLE `attendance_group` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `value` VARCHAR(100) DEFAULT NULL,
+  `description` VARCHAR(300) DEFAULT NULL,
+  `attendance_group_name` VARCHAR(100) DEFAULT NULL,
+  `day_definition` VARCHAR(100) DEFAULT NULL,
+  `day_start` TIME DEFAULT NULL,
+  `day_end` TIME DEFAULT NULL,
+  `day_light_saving` VARCHAR(3) DEFAULT NULL,
+  `default_pay_code` VARCHAR(45) DEFAULT NULL,
+  `round_backward` VARCHAR(3) DEFAULT NULL,
+  `round_forward` VARCHAR(3) DEFAULT NULL,
+  `work_days` VARCHAR(100) DEFAULT NULL,
+  `week_start` VARCHAR(45) DEFAULT NULL,
+  `shift_start` VARCHAR(45) DEFAULT NULL,
+  `shift_end` VARCHAR(45) DEFAULT NULL,
+  `must_arrive_before` VARCHAR(45) DEFAULT NULL,
+  `must_not_leave_before` VARCHAR(45) DEFAULT NULL,
+  `holiday_calendar` VARCHAR(45) DEFAULT NULL,
+  `pay_by` VARCHAR(45) DEFAULT NULL,
+  `minimum` VARCHAR(45) DEFAULT NULL,
+  `round` VARCHAR(45) DEFAULT NULL,
+  `split_cross_midnight_time` VARCHAR(3) DEFAULT NULL,
+  `day_to_credit` VARCHAR(45) DEFAULT NULL,
+  `when_to_split` TIME DEFAULT NULL,
+  `maximum_hours` FLOAT DEFAULT NULL,
+  `is_active` TINYINT DEFAULT NULL,
+  `updated_date` datetime DEFAULT NULL,
+  `updated_by` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_attendance_group_name` (`attendance_group_name`)
+);
+
+CREATE TABLE `attendance_exempt_reason` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `value` varchar(100) DEFAULT NULL,
+  `description` varchar(300) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `updated_date` datetime DEFAULT NULL,
+  `updated_by` varchar(45) refDEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_value` (`value`)
+) ;
+CREATE TABLE `holiday_calendar` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `value` varchar(100) DEFAULT NULL,
+  `description` varchar(300) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `updated_date` datetime DEFAULT NULL,
+  `updated_by` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_value` (`value`)
+) ;
