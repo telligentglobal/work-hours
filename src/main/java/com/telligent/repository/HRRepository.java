@@ -28,16 +28,16 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "  WHERE o.emp_id = :empId\n" +
             ") AS org_data ON p.emp_id = org_data.emp_id\n" +
             "WHERE p.emp_id = :empId",nativeQuery = true)
-    List<Map<String,String>> getDisplayPersonData(@Param("empId") int empId);
+    List<Map<String,String>> getDisplayPersonData(@Param("empId") String empId);
 
     @Query(value = "select seq_no seqNo, effective_date effectiveDate, address_line1 addressLine1, address_line2 addressLine2, zip, work_phone workPhone,work_mobile_phone workMobilePhone, email, comments,city,state from contact contact\n" +
             "where emp_id=:empId order by effective_date desc", nativeQuery = true)
-    List<Map<String,String>> getContactData(@Param("empId") int empId);
+    List<Map<String,String>> getContactData(@Param("empId") String empId);
 
     @Query(value = "select seq_no seqNo, effective_date effectiveDate, address_line1 addressLine1, address_line2 addressLine2, zip, work_phone workPhone,work_mobile_phone workMobilePhone, email, comments,c.id city,s.id state,c.value cityVal,s.value stateVal from contact_history contact_history \n" +
             "left join city c on c.id=contact_history.city \n" +
             "left join state s on s.id=contact_history.state where emp_id=:empId order by effective_date desc", nativeQuery = true)
-    List<Map<String,String>> getContactHistoryData(@Param("empId") int empId);
+    List<Map<String,String>> getContactHistoryData(@Param("empId") String empId);
 
     @Query(value = "select oh.seq_no seqNo,DATE(oh.effective_date) effectiveDate,org_level_1 orgLevel1,org1.value org1Value,org_level_2 orgLevel2,org2.value org2Value,org_level_3 orgLevel3,org3.value org3Value,org_level_4 orgLevel4,org4.value org4Value, \n" +
             "supervisor,concat(person.emp_id, ' - ', first_name,' ', middle_name, ' ' ,last_name) as fullNameWithEmpId,team,team.team_name teamName,sub_team subTeam,sub.team_name subTeamName,comments from organization_history oh \n" +
@@ -49,7 +49,7 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "left join team on team.team_id=team \n" +
             "left join team sub on sub.team_id=sub_team \n" +
             "where oh.emp_id=:empId order by oh.effective_date desc", nativeQuery = true)
-    List<Map<String,String>> getOrganizationHistoryData(@Param("empId") int empId);
+    List<Map<String,String>> getOrganizationHistoryData(@Param("empId") String empId);
 
     @Query(value = "select eh.seq_no seqNo,eh.actual_retirement_date actualRetirementDate,eh.category_id categoryId,eh.change_reason_id changeReasonId,eh.classification_id classificationId,eh.comments,\n" +
             "eh.effective_date effectiveDate,eh.emp_id empId,eh.hire_date hireDate,eh.projected_retirement_date projectedRetirementDate,eh.status_id statusId,eh.termination_date terminationDate,\n" +
@@ -63,7 +63,7 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "left join classification cl on eh.classification_id = cl.id\n" +
             "left join change_reason cr on eh.status_id = cr.id\n" +
             "where eh.emp_id=:empId order by eh.effective_date desc", nativeQuery = true)
-    List<Map<String,String>> getEmploymentHistoryData(@Param("empId") int empId);
+    List<Map<String,String>> getEmploymentHistoryData(@Param("empId") String empId);
 
     @Query(value = "select er.seq_no seqNo, er.emp_id empId,er.effective_date effectiveDate,\n" +
             "er.relative_1 relative1,er.relationship_1 relationship1,er.relative_2 relative2,er.relationship_2 relationship2,er.relative_3 relative3,\n" +
@@ -86,7 +86,7 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "left join person p4 on p4.emp_id=er.relative_4\n" +
             "left join person p5 on p5.emp_id=er.relative_5\n" +
             "where er.emp_id=:empId order by er.effective_date desc\n", nativeQuery = true)
-    List<Map<String,String>> getEmpRelationshipHistoryData(@Param("empId") int empId);
+    List<Map<String,String>> getEmpRelationshipHistoryData(@Param("empId") String empId);
     @Query(value = "select ch.seq_no seqNo,ch.effective_date effectiveDate,pay_entity payEntity,pe.value payEntityLabel,pay_group payGroup,pg.value payGroupLabel,\n" +
             "pay_structure payStructure,ps.pay_structure_name payStructureLabel, pay_type payType,\n" +
             "case when pay_type='hs' then 'Hourly / Salaried' else 'Full Time Equivalent' end as payTypeLabel,\n" +
@@ -96,7 +96,7 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "left join pay_entity pe on pe.id=ch.pay_entity\n" +
             "left join pay_structure ps on ps.id=ch.pay_structure\n"+
             "where ch.emp_id=:empId order by ch.effective_date desc\n", nativeQuery = true)
-    List<Map<String,String>> getCompensationHistoryData(@Param("empId") int empId);
+    List<Map<String,String>> getCompensationHistoryData(@Param("empId") String empId);
 
 
     @Query(value = "SELECT \n" +
@@ -119,7 +119,7 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "left join attendance_exempt_reason aer on aer.id=attendance_exempt_reason\n" +
             "left join punch_handling_rules phr on phr.id=time_calculation_group\n" +
             "where emp_id=:empId order by effective_date desc", nativeQuery = true)
-    List<Map<String,String>> getEmpAttendanceHistory(@Param("empId") int empId);
+    List<Map<String,String>> getEmpAttendanceHistory(@Param("empId") String empId);
 
     @Query(value = "SELECT SUM(COALESCE(allowance_1, 0) + COALESCE(allowance_2, 0) + COALESCE(allowance_3, 0) + COALESCE(allowance_4, 0)+ " +
             "COALESCE(allowance_5, 0) + COALESCE(allowance_6, 0) + COALESCE(allowance_7, 0) + COALESCE(allowance_8, 0)" +
@@ -137,5 +137,5 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "  LEFT JOIN org4 ON org4.id = o.org_level_4\n" +
             "  LEFT JOIN team ON team.team_id = o.team\n" +
             "  WHERE o.emp_id = :empId",nativeQuery = true)
-    Map<String,String> getOrgForEmpId(@Param("empId") int empId);
+    Map<String,String> getOrgForEmpId(@Param("empId") String empId);
 }

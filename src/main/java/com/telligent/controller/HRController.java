@@ -18,41 +18,41 @@ public class HRController {
     }
 
     @GetMapping(value="getDisplayPersonData")
-    public ResponseEntity<?> getDisplayPersonData(@RequestParam("empId") int empID) {
+    public ResponseEntity<?> getDisplayPersonData(@RequestParam("empId") String empID) {
         return ResponseEntity.ok(hrRepository.getDisplayPersonData(empID));
     }
 
     @GetMapping(value="getContactData")
-    public ResponseEntity<?> getContactData(@RequestParam("empId") int empID) {
+    public ResponseEntity<?> getContactData(@RequestParam("empId") String empID) {
         return ResponseEntity.ok(hrRepository.getContactData(empID));
     }
 
     @GetMapping(value="getContactHistoryData")
-    public ResponseEntity<?> getContactHistoryData(@RequestParam("empId") int empID) {
+    public ResponseEntity<?> getContactHistoryData(@RequestParam("empId") String empID) {
         return ResponseEntity.ok(hrRepository.getContactHistoryData(empID));
     }
 
     @GetMapping(value="getOrganizationHistoryData")
-    public ResponseEntity<?> getOrganizationHistoryData(@RequestParam("empId") int empID) {
+    public ResponseEntity<?> getOrganizationHistoryData(@RequestParam("empId") String empID) {
         return ResponseEntity.ok(hrRepository.getOrganizationHistoryData(empID));
     }
 
     @GetMapping(value="getEmploymentHistoryData")
-    public ResponseEntity<?> getEmploymentHistoryData(@RequestParam("empId") int empID) {
+    public ResponseEntity<?> getEmploymentHistoryData(@RequestParam("empId") String empID) {
         return ResponseEntity.ok(hrRepository.getEmploymentHistoryData(empID));
     }
 
     @GetMapping(value="getEmpRelationshipHistoryData")
-    public ResponseEntity<?> getEmpRelationshipHistoryData(@RequestParam("empId") int empID) {
+    public ResponseEntity<?> getEmpRelationshipHistoryData(@RequestParam("empId") String empID) {
         return ResponseEntity.ok(hrRepository.getEmpRelationshipHistoryData(empID));
     }
 
     @GetMapping(value="getCompensationHistoryData")
-    public ResponseEntity<?> getCompensationHistoryData(@RequestParam("empId") int empID) {
+    public ResponseEntity<?> getCompensationHistoryData(@RequestParam("empId") String empID) {
         return ResponseEntity.ok(hrRepository.getCompensationHistoryData(empID));
     }
     @GetMapping(value="getEmpAttendanceHistory")
-    public ResponseEntity<?> getEmpAttendanceHistory(@RequestParam("empId") int empID) {
+    public ResponseEntity<?> getEmpAttendanceHistory(@RequestParam("empId") String empID) {
         return ResponseEntity.ok(hrRepository.getEmpAttendanceHistory(empID));
     }
 
@@ -62,7 +62,7 @@ public class HRController {
     }
 
     @GetMapping(value="getOrgForEmpId")
-    public ResponseEntity<?> getOrgForEmpId(@RequestParam("empId") int empID) {
+    public ResponseEntity<?> getOrgForEmpId(@RequestParam("empId") String empID) {
         return ResponseEntity.ok(hrRepository.getOrgForEmpId(empID));
     }
 }
