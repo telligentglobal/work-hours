@@ -210,3 +210,30 @@ CREATE TABLE `emp_attendance_his` (
   `updated_by` VARCHAR(45) DEFAULT NULL,
   PRIMARY KEY (`seq_no`)
 );
+CREATE TABLE `document_type` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `value` varchar(100) DEFAULT NULL,
+  `description` varchar(300) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `updated_date` datetime DEFAULT NULL,
+  `updated_by` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_value` (`value`)
+) ;
+CREATE TABLE `emp_documents` (
+  `seq_no` int NOT NULL AUTO_INCREMENT,
+  `emp_id` varchar(100) DEFAULT NULL,
+  `document_type` varchar(45) DEFAULT NULL,
+  `document_description` varchar(45) DEFAULT NULL,
+  `document_name` varchar(100) DEFAULT NULL,
+  `document_extension` varchar(45) DEFAULT NULL,
+  `document_size` bigint DEFAULT NULL,
+  `document` mediumblob,
+  `created_date` datetime DEFAULT NULL,
+  `created_by` varchar(45) DEFAULT NULL,
+  `updated_date` datetime DEFAULT NULL,
+  `updated_by` varchar(45) DEFAULT NULL,
+  `effective_date` datetime DEFAULT NULL,
+  PRIMARY KEY (`seq_no`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=latin1;
+

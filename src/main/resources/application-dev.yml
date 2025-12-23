@@ -27,7 +27,7 @@ spring:
     database-platform: org.hibernate.dialect.MySQL8Dialect
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
-    enabled: true  # Disable Liquibase in dev profile
+    enabled: false  # Disable Liquibase in dev profile
 logging:
   level:
     root: info

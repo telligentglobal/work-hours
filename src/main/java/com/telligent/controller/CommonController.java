@@ -4,6 +4,7 @@ package com.telligent.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.telligent.config.EntityRegistry;
 import com.telligent.dto.DataRequest;
+import com.telligent.model.hr.EmpDocuments;
 import com.telligent.model.hr.Person;
 import com.telligent.repository.CommonRepository;
 import com.telligent.util.JwtUtil;
@@ -96,10 +97,10 @@ public class CommonController {
                 obj = person;
             }
 
-            if (entity.equalsIgnoreCase("person")){
-                Person personal = (Person)obj;
-                personal.setPicture(file.getBytes());
-                obj = personal;
+            if (entity.equalsIgnoreCase("emp_documents")){
+                EmpDocuments empDocs = (EmpDocuments) obj;
+                empDocs.setDocument(file.getBytes());
+                obj = empDocs;
             }
             return ResponseEntity.ok(commonRepository.save(obj));
         } catch (IllegalArgumentException e) {

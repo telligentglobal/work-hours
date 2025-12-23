@@ -39,6 +39,7 @@ public class EntityRegistry {
         entityMap.put("emp_relationship_history", EmpRelationshipHistory.class);
 
         entityMap.put("emp_attendance", EmpAttendance.class);
+        entityMap.put("emp_documents", EmpDocuments.class);
 
         entityMap.put("state", State.class);
         entityMap.put("city", City.class);
@@ -52,6 +53,7 @@ public class EntityRegistry {
         entityMap.put("category", Category.class);
         entityMap.put("classification", Classification.class);
         entityMap.put("change_reason", ChangeReason.class);
+        entityMap.put("documentType", DocumentType.class);
         entityMap.put("relationship", Relationship.class);
         entityMap.put("payGroup", PayGroup.class);
         entityMap.put("payEntity", PayEntity.class);

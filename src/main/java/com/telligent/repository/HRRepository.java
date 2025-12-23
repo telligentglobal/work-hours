@@ -1,6 +1,7 @@
 package com.telligent.repository;
 
 import com.telligent.model.DummyEntity;
+import com.telligent.model.hr.EmpDocuments;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -138,4 +139,14 @@ public interface HRRepository extends JpaRepository<DummyEntity, Long> {
             "  LEFT JOIN team ON team.team_id = o.team\n" +
             "  WHERE o.emp_id = :empId",nativeQuery = true)
     Map<String,String> getOrgForEmpId(@Param("empId") String empId);
+
+    @Query(value = "select seq_no seqNo,DATE(effective_date) effectiveDate,document_type documentType,document_description documentDescription,\n" +
+            "document_name documentName,document_extension documentExtension,document_size documentSize, DATE(ed.updated_date) updatedDate, ed.updated_by updatedBy,\n" +
+            "dt.value documentTypeValue\n" +
+            "from emp_documents ed,document_type dt\n" +
+            "where ed.document_type = dt.id and emp_id=:empId", nativeQuery = true)
+    List<Map<String,String>> getEmpDocuments(@Param("empId") String empId);
+
+    @Query(value = "FROM EmpDocuments where seqNo=:seqNo")
+    EmpDocuments getEmpDocumentsBySeqNo(@Param("seqNo") Integer seqNo);
 }

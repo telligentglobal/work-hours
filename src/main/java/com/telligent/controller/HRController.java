@@ -1,9 +1,15 @@
 package com.telligent.controller;
 
+import com.telligent.model.hr.EmpDocuments;
 import com.telligent.repository.HRRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 @RequestMapping("/api/hr")
 @RestController
@@ -64,5 +70,26 @@ public class HRController {
     @GetMapping(value="getOrgForEmpId")
     public ResponseEntity<?> getOrgForEmpId(@RequestParam("empId") String empID) {
         return ResponseEntity.ok(hrRepository.getOrgForEmpId(empID));
+    }
+    @GetMapping(value="getEmpDocuments")
+    public ResponseEntity<?> getEmpDocuments(@RequestParam("empId") String empID) {
+        return ResponseEntity.ok(hrRepository.getEmpDocuments(empID));
+    }
+
+    @GetMapping("/empDocument/download/{seqNo}")
+    public ResponseEntity<byte[]> download(@PathVariable Integer seqNo) {
+        EmpDocuments doc = hrRepository.getEmpDocumentsBySeqNo(seqNo);
+
+        String fileName = (doc.getDocumentName() == null || doc.getDocumentName().isBlank())
+                ? ("document" + (doc.getDocumentExtension() != null ? "." + doc.getDocumentExtension() : ""))
+                : doc.getDocumentName();
+
+        String encoded = URLEncoder.encode(fileName, StandardCharsets.UTF_8);
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename*=UTF-8''" + encoded)
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .contentLength(doc.getDocument() == null ? 0 : doc.getDocument().length)
+                .body(doc.getDocument());
     }
 }
