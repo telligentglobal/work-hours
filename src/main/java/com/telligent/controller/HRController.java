@@ -1,6 +1,8 @@
 package com.telligent.controller;
 
 import com.telligent.model.hr.EmpDocuments;
+import com.telligent.model.hr.EmpSearchRow;
+import com.telligent.repository.EmpSearchRepository;
 import com.telligent.repository.HRRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
@@ -10,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 @RequestMapping("/api/hr")
 @RestController
@@ -17,6 +20,10 @@ public class HRController {
 
     @Autowired
     HRRepository hrRepository;
+
+    @Autowired
+    EmpSearchRepository empSearchRepository;
+
 
     @GetMapping(value="getEmployees")
     public ResponseEntity<?> getEmployees() {
@@ -91,5 +98,33 @@ public class HRController {
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
                 .contentLength(doc.getDocument() == null ? 0 : doc.getDocument().length)
                 .body(doc.getDocument());
+    }
+
+    @GetMapping("/empSearch")
+    public ResponseEntity<List<EmpSearchRow>> searchEmployees(
+            @RequestParam(required = false) String seqNo,
+            @RequestParam(required = false) String empId,
+            @RequestParam(required = false) String firstName,
+            @RequestParam(required = false) String middleName,
+            @RequestParam(required = false) String lastName,
+            @RequestParam(required = false) String ssn,
+            @RequestParam(required = false) String serialNo,
+            @RequestParam(required = false) String department,
+            @RequestParam(required = false) String team
+    ) {
+
+        List<EmpSearchRow> result = empSearchRepository.search(
+                seqNo,
+                empId,
+                lastName,
+                firstName,
+                middleName,
+                ssn,
+                serialNo,
+                department,
+                team
+        );
+
+        return ResponseEntity.ok(result);
     }
 }
