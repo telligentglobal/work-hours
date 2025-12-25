@@ -56,10 +56,10 @@ public class EntityRegistry {
         entityMap.put("documentType", DocumentType.class);
         entityMap.put("relationship", Relationship.class);
         entityMap.put("payGroup", PayGroup.class);
+        entityMap.put("payCode", PayCode.class);
         entityMap.put("payEntity", PayEntity.class);
         entityMap.put("payStructure", PayStructure.class);
 
-        entityMap.put("payStructure", PayStructure.class);
         entityMap.put("grade", Grade.class);
         entityMap.put("job", Job.class);
         entityMap.put("step", Step.class);
@@ -70,6 +70,8 @@ public class EntityRegistry {
         entityMap.put("attendanceExemptReason", AttendanceExemptReason.class);
         entityMap.put("punchHandlingRules", PunchHandlingRules.class);
         entityMap.put("holidayCalendar", HolidayCalendar.class);
+        entityMap.put("rateSource", RateSource.class);
+        entityMap.put("rateType", RateType.class);
 
         entityMap.put("empWorkHourDetails", EmpWorkHourDetails.class);
     }

@@ -236,4 +236,77 @@ CREATE TABLE `emp_documents` (
   `effective_date` datetime DEFAULT NULL,
   PRIMARY KEY (`seq_no`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=latin1;
+CREATE TABLE `rate_type` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `value` VARCHAR(45) NOT NULL,
+  `description` VARCHAR(100) NULL,
+  `is_active` TINYINT(1) NULL,
+  `updated_date` DATETIME NULL,
+  `updated_by` VARCHAR(45) NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE INDEX `value_UNIQUE` (`value` ASC) VISIBLE);
+ CREATE TABLE `rate_source` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `value` VARCHAR(45) NOT NULL,
+    `description` VARCHAR(100) NULL,
+    `is_active` TINYINT(1) NULL,
+    `updated_date` DATETIME NULL,
+    `updated_by` VARCHAR(45) NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE INDEX `value_UNIQUE` (`value` ASC) VISIBLE);
+CREATE TABLE `pay_code` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `pay_code` VARCHAR(100) NOT NULL,
+  `value` VARCHAR(1),
+  `start_effective_date` DATETIME DEFAULT NULL,
+  `end_effective_date`   DATETIME DEFAULT NULL,
+  `taxable`             VARCHAR(5) DEFAULT NULL,
+  `over_time_eligible`  VARCHAR(5) DEFAULT NULL,
+  `rate_type`   INT NOT NULL,
+  `rate_source` INT NOT NULL,
+  `rate_amount`   DECIMAL(12,2) DEFAULT NULL,
+  `description`   VARCHAR(300) DEFAULT NULL,
+  `is_active` TINYINT(1) DEFAULT 1,
+  `updated_date` DATETIME DEFAULT NULL,
+  `updated_by`   VARCHAR(45) DEFAULT NULL,
+  `is_manual_entry_paycode`   TINYINT(1) DEFAULT 0,
+  `is_schedule_entry_paycode` TINYINT(1) DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_pay_code` (`pay_code`),
+  KEY `idx_pay_code_rate_type_id` (`rate_type`),
+  KEY `idx_pay_code_rate_source_id` (`rate_source`),
+  CONSTRAINT `fk_pay_code_rate_type`
+    FOREIGN KEY (`rate_type`) REFERENCES `rate_type`(`id`)
+    ON UPDATE RESTRICT ON DELETE RESTRICT,
+  CONSTRAINT `fk_pay_code_rate_source`
+    FOREIGN KEY (`rate_source`) REFERENCES `rate_source`(`id`)
+    ON UPDATE RESTRICT ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
+CREATE TABLE `emp_schedule_entry_details` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `job_name` varchar(45) DEFAULT NULL,
+  `job_run_date` datetime DEFAULT NULL,
+  `run_by` varchar(45) DEFAULT NULL,
+  `emp_id` char(45) DEFAULT NULL,
+  `punch_date` date DEFAULT NULL,
+  `check_in_time` datetime DEFAULT NULL,
+  `break_out` datetime DEFAULT NULL,
+  `break_in` datetime DEFAULT NULL,
+  `break_hours` float DEFAULT NULL,
+  `check_out_time` datetime DEFAULT NULL,
+  `no_of_valid_punches` int DEFAULT NULL,
+  `no_of_reject_punches` int DEFAULT NULL,
+  `work_hours` float DEFAULT NULL,
+  `comments` varchar(200) DEFAULT NULL,
+  `status` varchar(45) DEFAULT NULL,
+  `shift_no` int DEFAULT NULL,
+  `pay_code` varchar(20) DEFAULT NULL,
+  `is_manual` int DEFAULT NULL,
+  `org_level1` varchar(45) DEFAULT NULL,
+  `org_level2` varchar(45) DEFAULT NULL,
+  `org_level3` varchar(45) DEFAULT NULL,
+  `org_level4` varchar(45) DEFAULT NULL,
+  `team` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB;
