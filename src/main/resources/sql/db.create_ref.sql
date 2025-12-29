@@ -226,7 +226,7 @@ CREATE TABLE `emp_documents` (
   `document_type` varchar(45) DEFAULT NULL,
   `document_description` varchar(45) DEFAULT NULL,
   `document_name` varchar(100) DEFAULT NULL,
-  `document_extension` varchar(45) DEFAULT NULL,
+  `document_extension` varchar(100) DEFAULT NULL,
   `document_size` bigint DEFAULT NULL,
   `document` mediumblob,
   `created_date` datetime DEFAULT NULL,
