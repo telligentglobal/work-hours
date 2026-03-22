@@ -9,6 +9,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.*;
 import java.util.*;
@@ -48,23 +49,25 @@ public class AttendanceCronService {
 
     @Scheduled(cron = "0 */1 * * * *") // every 30 minutes
     @Transactional
-    public void runAttendanceBatch() {
+    public void runAttendanceBatch() throws ParseException {
 
-        List<PunchHandlingRule> activeRules = punchHandlingRuleRepository.findAllByIsActiveTrue();
-        Map <Integer,PunchHandlingRule> punchHandlingRulesMap = getEmployeePunchRulesMap(activeRules);
+        List<PunchHandlingRule> punchHandlingActiveRules = punchHandlingRuleRepository.findAllByIsActiveTrue();
+        Map <Integer,PunchHandlingRule> punchHandlingRulesMap = getEmployeePunchRulesMap(punchHandlingActiveRules);
 
         BatchJobState batchJobState = batchJobStateRepository.findById(JOB_NAME)
                 .orElseGet(() -> batchJobStateRepository.save(new BatchJobState(JOB_NAME, 0L)));
 
         long lastId = batchJobState.getLastProcessedId();
-        List<CheckInOut> newRows = checkInOutRepository.findByIdGreaterThanOrderByIdAsc(lastId);
-        if (newRows.isEmpty()) return;
+        System.out.println("** Start of Batch Running**** Last Processed ID: " + lastId);
+
+        List<CheckInOut> newCheckInCheckOutRows = checkInOutRepository.findByIdGreaterThanOrderByIdAsc(lastId);
+        if (newCheckInCheckOutRows.isEmpty()) return;
 
         long maxIdSeen = lastId;
 
         // collect affected (enrollId, workDate) keys to recompute
         Set<DailyAttendanceId> affected = new HashSet<>();
-        for (CheckInOut row : newRows) {
+        for (CheckInOut row : newCheckInCheckOutRows) {
             maxIdSeen = Math.max(maxIdSeen, row.getId());
             affected.add(new DailyAttendanceId(row.getEnrollId(), row.getCheckTime().toLocalDate()));
         }
@@ -103,7 +106,13 @@ public class AttendanceCronService {
         try {
             Date now = new Date();
             for (EmpWorkHours dto : workHoursList) {
-                EmpWorkHourDetails e = new EmpWorkHourDetails();
+                //EmpWorkHourDetails e = new EmpWorkHourDetails();
+
+                EmpWorkHourDetails e =
+                        empWorkHourDetailsRepository.findByEmpIdAndPunchDate(
+                                dto.getEmpId(),
+                                dto.getPunchDate()
+                        ).stream().findFirst().orElse(new EmpWorkHourDetails());
                 e.setJobName(jobName);
                 e.setJobRunDate(now);
                 e.setRunBy(userName);
@@ -153,7 +162,101 @@ public class AttendanceCronService {
         }
     }
 
-    public List<EmpWorkHours>  getListOfWorkHoursDetailsSpecifiedTimes (Map <String,List<PunchRow> > listPuchDetailsByDateMap, Map <Integer,PunchHandlingRule> punchHandlingRulesMap) {
+    // java
+    // java
+    /*
+    private Map<String, List<PunchRow>> mapExistingWorkHoursByEnrollAndDate(
+            List<EmpWorkHourDetails> existingWorkHourDetails,
+            int defaultPunchHandlingRuleId) {
+
+        Map<String, List<PunchRow>> result = new HashMap<>();
+        if (existingWorkHourDetails == null || existingWorkHourDetails.isEmpty()) return result;
+
+        ZoneId zone = ZoneId.systemDefault();
+        // track already added synthetic entries to avoid duplicates
+        Set<String> seenKeys = new HashSet<>();
+
+        for (EmpWorkHourDetails ew : existingWorkHourDetails) {
+            if (ew == null) continue;
+
+            String enrollId = ew.getEmpId() != null ? ew.getEmpId() : "unknown";
+            LocalDate dateOnly;
+            if (ew.getPunchDate() != null) {
+                dateOnly = toLocalDate(ew.getPunchDate(), zone);
+            } else if (ew.getCheckInTime() != null) {
+                dateOnly = toLocalDate(ew.getCheckInTime(), zone);
+            } else if (ew.getCheckOutTime() != null) {
+                dateOnly = toLocalDate(ew.getCheckOutTime(), zone);
+            } else {
+                dateOnly = LocalDate.now(zone);
+            }
+
+            // keep key as enrollId-date to match other code that splits on '-'
+            String key = enrollId + "-" + dateOnly.toString();
+            List<PunchRow> list = result.computeIfAbsent(key, k -> new ArrayList<>());
+
+            long rowId = ew.getId() != null ? ew.getId() : -1L;
+
+            // helper lambda to attempt add a PunchRow only if not seen before
+            java.util.function.BiConsumer<Integer, LocalDate> tryAdd = (checkType, ld) -> {
+                if (ld == null) return;
+                String uniq = enrollId + "|" + ld.toString() + "|" + checkType + "|" + rowId;
+                if (seenKeys.add(uniq)) {
+                    list.add(new PunchRow(rowId, enrollId, ld.atStartOfDay(), checkType, null, defaultPunchHandlingRuleId, SPECIFIED_TIMES));
+                }
+            };
+
+            if (ew.getCheckInTime() != null) {
+                LocalDate ld = toLocalDate(ew.getCheckInTime(), zone);
+                tryAdd.accept(IN, ld);
+            }
+            if (ew.getBreakOut() != null) {
+                LocalDate ld = toLocalDate(ew.getBreakOut(), zone);
+                tryAdd.accept(BREAK_OUT, ld);
+            }
+            if (ew.getBreakIn() != null) {
+                LocalDate ld = toLocalDate(ew.getBreakIn(), zone);
+                tryAdd.accept(BREAK_IN, ld);
+            }
+            if (ew.getCheckOutTime() != null) {
+                LocalDate ld = toLocalDate(ew.getCheckOutTime(), zone);
+                tryAdd.accept(OUT, ld);
+            }
+        }
+
+        return result;
+    }
+*/
+    private LocalDate toLocalDate(Date date, ZoneId zone) {
+        if (date == null) return null;
+        // handle java.sql.Date which has a proper toLocalDate() method and avoids toInstant()
+        if (date instanceof java.sql.Date sqlDate) {
+            return sqlDate.toLocalDate();
+        }
+        // other Date subclasses (Timestamp, java.util.Date) -> use epoch millis
+        return Instant.ofEpochMilli(date.getTime()).atZone(zone).toLocalDate();
+    }
+
+    // java
+    private List<PunchRow> buildPunchRowsFromExistingWorkHourDetails(EmpWorkHourDetails existingWorkHourDetails, PunchRow punchRow) {
+        List<PunchRow> result = new ArrayList<>();
+        if (existingWorkHourDetails != null){PunchRow checkin = new PunchRow(1L, existingWorkHourDetails.getEmpId(), toLocalDateTime(existingWorkHourDetails.getCheckInTime(), ZoneId.systemDefault()), 0, punchRow.sn(), punchRow.punchHandlingRuleId(), punchRow.timeCalculationMethod());
+        PunchRow breakout = new PunchRow(1L, existingWorkHourDetails.getEmpId(), toLocalDateTime(existingWorkHourDetails.getBreakOut(), ZoneId.systemDefault()), 2, punchRow.sn(), punchRow.punchHandlingRuleId(), punchRow.timeCalculationMethod());
+        PunchRow breakin = new PunchRow(1L, existingWorkHourDetails.getEmpId(), toLocalDateTime(existingWorkHourDetails.getBreakIn(), ZoneId.systemDefault()), 3, punchRow.sn(), punchRow.punchHandlingRuleId(), punchRow.timeCalculationMethod());
+        PunchRow checkout = new PunchRow(1L, existingWorkHourDetails.getEmpId(), toLocalDateTime(existingWorkHourDetails.getCheckOutTime(), ZoneId.systemDefault()), 1, punchRow.sn(), punchRow.punchHandlingRuleId(), punchRow.timeCalculationMethod());
+        result.add(checkin);
+        result.add(breakout);
+        result.add(breakin);
+        result.add(checkout);
+    }
+        return result;
+    }
+
+    public static LocalDateTime toLocalDateTime(Date date, ZoneId zone) {
+        return date.toInstant().atZone(zone).toLocalDateTime();
+    }
+
+    public List<EmpWorkHours>  getListOfWorkHoursDetailsSpecifiedTimes (Map <String,List<PunchRow> > listPuchDetailsByDateMap, Map <Integer,PunchHandlingRule> punchHandlingRulesMap) throws ParseException {
         List<EmpWorkHours> listOfWorkHoursDetails = new ArrayList<EmpWorkHours>();
         SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         SimpleDateFormat formatterDate = new SimpleDateFormat("yyyy-MM-dd");
@@ -186,13 +289,29 @@ public class AttendanceCronService {
 
             List<PunchRow> listPuchDetails  = entry.getValue();
             int a = 1;
-            int size = listPuchDetails.size();
+
             int noOfValidPunches = 0;
             int noOfRejectedPunches = 0;
             ArrayList <Date> checkIns = new ArrayList<Date>();
             ArrayList <Date> checkOuts = new ArrayList<Date>();
             ArrayList <Date> breaks = new ArrayList<Date>();
 
+            if(listPuchDetails.size()>0) {
+                PunchRow punchDetails = listPuchDetails.get(0);
+                String enrollId = punchDetails.enrollId();
+                Date newPunchDate = toDateFromObject(punchDetails.checkTime());
+                Optional<EmpWorkHourDetails> existingOpt =
+                        empWorkHourDetailsRepository.findFirstByEmpIdAndPunchDateInRange(enrollId, newPunchDate);
+                EmpWorkHourDetails details = existingOpt.orElse(null);
+                if (details != null) {
+                    List<PunchRow> existingPunchRowsList = buildPunchRowsFromExistingWorkHourDetails(details, punchDetails);
+                    if (existingPunchRowsList.size() > 0)
+                        listPuchDetails.addAll(existingPunchRowsList);
+                }
+            }
+            listPuchDetails.sort(Comparator.comparing(PunchRow::checkTime));
+
+            int size = listPuchDetails.size();
             for(PunchRow punchDetails : listPuchDetails) {
                 minValidPunches = punchHandlingRulesMap.get(punchDetails.punchHandlingRuleId()).getMinNoOfValidPunches();
                 String[] shiftStartFrom = punchHandlingRulesMap.get(punchDetails.punchHandlingRuleId()).getShiftStartTimeRangeFrom().split(":");

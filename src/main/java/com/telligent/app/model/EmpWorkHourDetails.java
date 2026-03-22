@@ -5,7 +5,12 @@ import jakarta.persistence.*;
 import java.util.Date;
 
 @Entity
-@Table(name = "emp_work_hour_details")
+@Table(
+        name = "emp_work_hour_details",
+        uniqueConstraints = {
+                @UniqueConstraint(columnNames = {"emp_id", "punch_date"})
+        }
+)
 public class EmpWorkHourDetails {
 
     @Id

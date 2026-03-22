@@ -23,7 +23,7 @@ public interface PunchQueryRepository extends Repository<CheckInOut, Long> {
         from CheckInOut a
             left join EmpAttendance ea on ea.empId = a.enrollId
             left join PunchHandlingRule phr on ea.timeCalculationGroup = phr.id
-        where a.id >= :id
+        where a.id > :id
           and a.enrollId = :enrollId
         order by a.enrollId, a.checkTime
     """)
