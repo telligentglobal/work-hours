@@ -253,6 +253,7 @@ public class AttendanceCronService {
     }
 
     public static LocalDateTime toLocalDateTime(Date date, ZoneId zone) {
+        if (date == null) return null;
         return date.toInstant().atZone(zone).toLocalDateTime();
     }
 
@@ -681,9 +682,9 @@ public class AttendanceCronService {
         DailyAttendance daily = dailyAttendanceRepository.findById(key).orElseGet(() -> new DailyAttendance(key));
         daily.setFirstIn(firstIn);
         daily.setLastOut(lastOut);
-        daily.setBreakMinutes((int) breakMinutes/60);
-        daily.setGrossMinutes((int) grossMinutes/60);
-        daily.setNetMinutes((int) netMinutes/60);
+        daily.setBreakMinutes((int) breakMinutes);
+        daily.setGrossMinutes((int) grossMinutes);
+        daily.setNetMinutes((int) netMinutes);
         daily.setLastUpdated(LocalDateTime.now());
 
         dailyAttendanceRepository.save(daily);
