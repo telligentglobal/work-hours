@@ -47,7 +47,7 @@ public class AttendanceCronService {
     public static final String SPECIFIED_TIMES = "Specified Times";
     public static final String WITHOUT_TIMECAL = "WITHOUT_TIMECAL";
 
-    @Scheduled(cron = "0 */1 * * * *") // every 30 minutes
+    @Scheduled(cron = "0 */1 * * * *") // every 1 minute
     @Transactional
     public void runAttendanceBatch() throws ParseException {
 
