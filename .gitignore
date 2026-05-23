@@ -35,4 +35,5 @@ build/
 .idea/
 .mvn/
 logs/
+.DS_Store
 
