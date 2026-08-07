@@ -13,7 +13,7 @@ public interface PunchQueryRepository extends Repository<CheckInOut, Long> {
     @Query("""
         select new com.telligent.app.dto.PunchRow(
             a.id,
-            a.enrollId,
+            o.empId,
             a.checkTime,
             a.checkType,
             a.sn,
@@ -21,7 +21,8 @@ public interface PunchQueryRepository extends Repository<CheckInOut, Long> {
             phr.timeCalculationMethod
         )
         from CheckInOut a
-            left join EmpAttendance ea on ea.empId = a.enrollId
+            left join Organization o on o.seqNo = cast(a.enrollId as integer)
+            left join EmpAttendance ea on ea.empId = o.empId
             left join PunchHandlingRule phr on ea.timeCalculationGroup = phr.id
         where a.id > :id
           and a.enrollId = :enrollId

@@ -47,7 +47,7 @@ public class AttendanceCronService {
     public static final String SPECIFIED_TIMES = "Specified Times";
     public static final String WITHOUT_TIMECAL = "WITHOUT_TIMECAL";
 
-    @Scheduled(cron = "0 */1 * * * *") // every 1 minute
+    @Scheduled(cron = "0 */2 * * * *") // every 1 minute
     @Transactional
     public void runAttendanceBatch() throws ParseException {
 
@@ -244,9 +244,13 @@ public class AttendanceCronService {
         PunchRow breakout = new PunchRow(1L, existingWorkHourDetails.getEmpId(), toLocalDateTime(existingWorkHourDetails.getBreakOut(), ZoneId.systemDefault()), 2, punchRow.sn(), punchRow.punchHandlingRuleId(), punchRow.timeCalculationMethod());
         PunchRow breakin = new PunchRow(1L, existingWorkHourDetails.getEmpId(), toLocalDateTime(existingWorkHourDetails.getBreakIn(), ZoneId.systemDefault()), 3, punchRow.sn(), punchRow.punchHandlingRuleId(), punchRow.timeCalculationMethod());
         PunchRow checkout = new PunchRow(1L, existingWorkHourDetails.getEmpId(), toLocalDateTime(existingWorkHourDetails.getCheckOutTime(), ZoneId.systemDefault()), 1, punchRow.sn(), punchRow.punchHandlingRuleId(), punchRow.timeCalculationMethod());
+        if (checkin.checkTime() != null)
         result.add(checkin);
+        if (breakout.checkTime() != null)
         result.add(breakout);
+        if (breakin.checkTime() != null)
         result.add(breakin);
+        if (checkout.checkTime() != null)
         result.add(checkout);
     }
         return result;
